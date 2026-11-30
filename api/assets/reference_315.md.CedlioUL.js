@@ -1,0 +1,56 @@
+import{_ as n,C as a,o as e,c as s,j as d,a as r,E as i,a5 as u}from"./chunks/framework.BCVhNqiI.js";const S=JSON.parse('{"title":"创建微信群聊添加好友","description":"微联络管理","frontmatter":{"title":"创建微信群聊添加好友","description":"微联络管理","sandbox":{"kind":"active","method":"POST","methods":["POST"],"path":"/open/v3/wll/task/addChatroomFriend","contentType":"application/json","request":"{\\n  \\"companyCode\\": \\"yunke\\",\\n  \\"userId\\": \\"1080\\",\\n  \\"wechatType\\": 1,\\n  \\"loginWechatId\\": \\"wxid_abc123\\",\\n  \\"taskName\\": \\"批量加好友任务\\",\\n  \\"message\\": \\"你好，我是XX客服\\",\\n  \\"label\\": \\"VIP客户\\",\\n  \\"permission\\": \\"1\\",\\n  \\"eventContentList\\": [\\n    {\\n      \\"chatRoomId\\": \\"demo-record-1168\\",\\n      \\"chatRoomName\\": \\"客户服务群\\",\\n      \\"chatRoomMemberList\\": [\\n        {\\n          \\"wechatId\\": \\"demo-record-1035\\",\\n          \\"wechatNumber\\": \\"demo-record-1026\\",\\n          \\"wechatNickName\\": \\"张三\\",\\n          \\"message\\": \\"你好，我是XX\\",\\n          \\"label\\": \\"重点客户\\",\\n          \\"permission\\": \\"1\\",\\n          \\"remark\\": \\"重要客户\\"\\n        }\\n      ]\\n    }\\n  ]\\n}","success":"{\\n  \\"code\\": 200,\\n  \\"message\\": \\"任务创建成功\\",\\n  \\"body\\": \\"taskKey_123456\\"\\n}","failure":"{\\n  \\"code\\": 400,\\n  \\"message\\": \\"<error message>\\"\\n}"}},"headers":[],"relativePath":"reference/315.md","filePath":"reference/315.md"}'),p={name:"reference/315.md"};function q(c,t,h,m,l,v){const o=a("ApiSandbox");return e(),s("div",null,[t[0]||(t[0]=d("h1",{id:"top"},[r("创建微信群聊添加好友"),d("a",{class:"header-anchor",href:"#top","aria-label":"本页链接"})],-1)),t[1]||(t[1]=d("div",{class:"source-note"},[d("span",null,"API文档 / 微联络管理"),d("span",null,"采集日期 2026-11-26")],-1)),i(o),t[2]||(t[2]=u(`<div class="source-content"><div><div><div></div><div><span>基础版</span></div></div><section><h2 id="section-1">接口基础信息<a class="header-anchor" href="#section-1" aria-label="本节链接"></a></h2><div><table><tbody><tr><th>接口类型</th><td><span>主动调用</span><span>企业主动调用平台接口，请求方向：企业 → 平台</span></td></tr><tr><th>接口地址</th><td><span>https://open2.yunkecn.com/open/v3/wll/task/addChatroomFriend</span></td></tr><tr><th>请求方式</th><td><span>POST</span></td></tr><tr><th>请求格式</th><td>application/json</td></tr><tr><th>频率限制</th><td>20次/分钟</td></tr></tbody></table></div></section><section><h2 id="section-2">接口描述<a class="header-anchor" href="#section-2" aria-label="本节链接"></a></h2><div><p>通过指定微信群id，以及客户昵称，创建添加微信好友任务</p><p><br></p></div></section><section><h2 id="section-3">请求参数<a class="header-anchor" href="#section-3" aria-label="本节链接"></a></h2><div><div><div><div><div><div><table><thead><tr><th scope="col">参数名</th><th scope="col">类型</th><th scope="col">长度</th><th scope="col">必填</th><th scope="col">示例值</th><th scope="col">描述</th></tr></thead><tbody><tr><td><span></span>companyCode</td><td>String</td><td>50</td><td><span>是</span></td><td>yunke</td><td>企业编码</td></tr><tr><td><span></span>userId</td><td>String</td><td>64</td><td><span>是</span></td><td>1080</td><td>执行人用户ID（V3中为partnerId，内部自动转换）</td></tr><tr><td><span></span>wechatType</td><td>Number</td><td>2</td><td><span>是</span></td><td>1</td><td>微信类型：1-个微</td></tr><tr><td><span></span>loginWechatId</td><td>String</td><td>50</td><td><span>是</span></td><td>wxid_abc123</td><td>登录的微信ID（机器人微信ID）</td></tr><tr><td><span></span>taskName</td><td>String</td><td>100</td><td>否</td><td>批量加好友任务</td><td>任务名称</td></tr><tr><td><span></span>message</td><td>String</td><td>200</td><td>否</td><td>你好，我是XX客服</td><td>验证消息（全局默认，成员级message优先）</td></tr><tr><td><span></span>label</td><td>String</td><td>50</td><td>否</td><td>VIP客户</td><td>标签（全局默认，成员级label优先）</td></tr><tr><td><span></span>permission</td><td>String</td><td>2</td><td>否</td><td>1</td><td>好友权限（全局默认）：1-全部权限(聊天/朋友圈/运动等)，2-仅聊天</td></tr><tr><td><span></span>eventContentList</td><td>Array&lt;Object&gt;</td><td>-</td><td><span>是</span></td><td>[...]</td><td>操作内容列表</td></tr><tr><td><span></span>chatRoomId</td><td>String</td><td>50</td><td><span>是</span></td><td>demo-record-1168</td><td>群ID</td></tr><tr><td><span></span>chatRoomName</td><td>String</td><td>100</td><td>否</td><td>客户服务群</td><td>群名称</td></tr><tr><td><span></span>chatRoomMemberList</td><td>Array&lt;Object&gt;</td><td>-</td><td><span>是</span></td><td>[...]</td><td>群成员信息列表</td></tr><tr><td><span></span>wechatId</td><td>String</td><td>50</td><td><span>是</span></td><td>demo-record-1035</td><td>微信ID</td></tr><tr><td><span></span>wechatNumber</td><td>String</td><td>50</td><td><span>是</span></td><td>demo-record-1026</td><td>微信号</td></tr><tr><td><span></span>wechatNickName</td><td>String</td><td>100</td><td>否</td><td>张三</td><td>微信昵称</td></tr><tr><td><span></span>message</td><td>String</td><td>200</td><td>否</td><td>你好，我是XX</td><td>单独的验证消息（优先于全局message）</td></tr><tr><td><span></span>label</td><td>String</td><td>50</td><td>否</td><td>重点客户</td><td>单独的标签（优先于全局label）</td></tr><tr><td><span></span>permission</td><td>String</td><td>2</td><td>否</td><td>1</td><td>好友权限（优先于全局）：1-全部权限，2-仅聊天</td></tr><tr><td><span></span>remark</td><td>String</td><td>100</td><td>否</td><td>重要客户</td><td>备注</td></tr></tbody></table></div></div></div></div></div></div></section><section><h2 id="section-4">请求示例<a class="header-anchor" href="#section-4" aria-label="本节链接"></a></h2><h3 id="section-5">请求体 JSON<a class="header-anchor" href="#section-5" aria-label="本节链接"></a></h3><div><div><span>json</span><div><span><span></span>复制</span></div></div><pre>{
+  &quot;companyCode&quot;: &quot;yunke&quot;,
+  &quot;userId&quot;: &quot;1080&quot;,
+  &quot;wechatType&quot;: 1,
+  &quot;loginWechatId&quot;: &quot;wxid_abc123&quot;,
+  &quot;taskName&quot;: &quot;批量加好友任务&quot;,
+  &quot;message&quot;: &quot;你好，我是XX客服&quot;,
+  &quot;label&quot;: &quot;VIP客户&quot;,
+  &quot;permission&quot;: &quot;1&quot;,
+  &quot;eventContentList&quot;: [
+    {
+      &quot;chatRoomId&quot;: &quot;demo-record-1168&quot;,
+      &quot;chatRoomName&quot;: &quot;客户服务群&quot;,
+      &quot;chatRoomMemberList&quot;: [
+        {
+          &quot;wechatId&quot;: &quot;demo-record-1035&quot;,
+          &quot;wechatNumber&quot;: &quot;demo-record-1026&quot;,
+          &quot;wechatNickName&quot;: &quot;张三&quot;,
+          &quot;message&quot;: &quot;你好，我是XX&quot;,
+          &quot;label&quot;: &quot;重点客户&quot;,
+          &quot;permission&quot;: &quot;1&quot;,
+          &quot;remark&quot;: &quot;重要客户&quot;
+        }
+      ]
+    }
+  ]
+}</pre></div></section><section><h2 id="section-6">返回结果<a class="header-anchor" href="#section-6" aria-label="本节链接"></a></h2><h3 id="section-7">通用响应结构<a class="header-anchor" href="#section-7" aria-label="本节链接"></a></h3><div><span></span><div><div>通用响应结构，所有接口统一</div></div></div><div><table><thead><tr><th>字段名称</th><th>类型</th><th>必须</th><th>描述</th></tr></thead><tbody><tr><td><code>code</code></td><td>Number</td><td><span>是</span></td><td>状态码，200 表示成功，其他表示异常</td></tr><tr><td><code>message</code></td><td>String</td><td><span>是</span></td><td>响应描述，失败时返回具体原因，成功时为 &quot;finished&quot;</td></tr><tr><td><code>body</code></td><td>Object</td><td>否</td><td>接口返回数据对象，无数据时返回 null</td></tr></tbody></table></div><h3 id="section-8">body 基础类型<a class="header-anchor" href="#section-8" aria-label="本节链接"></a></h3><div><span></span><div><div>body 为 String 基础类型</div><div>示例值：taskKey_123456</div></div></div></section><section><h2 id="section-9">响应示例<a class="header-anchor" href="#section-9" aria-label="本节链接"></a></h2><div><div><div><span></span>成功响应</div><div><div><span>json</span><div><span><span></span>复制</span></div></div><pre><span>{</span>
+  <span>&quot;code&quot;</span>: <span>200</span><span>,</span>
+  <span>&quot;message&quot;</span>: <span>&quot;任务创建成功&quot;</span><span>,</span>
+  <span>&quot;body&quot;</span>: <span>&quot;taskKey_123456&quot;</span>
+<span>}</span></pre></div></div><div><div><span></span>失败响应</div><div><div><span>json</span><div><span><span></span>复制</span></div></div><pre><span>{</span>
+  <span>&quot;code&quot;</span>: <span>400</span><span>,</span>
+  <span>&quot;message&quot;</span>: <span>&quot;&lt;error message&gt;&quot;</span>
+<span>}</span></pre></div></div></div></section><section><h2 id="section-10">示例代码<a class="header-anchor" href="#section-10" aria-label="本节链接"></a></h2><div><div><div><div><span>cURL</span><span>Node.js</span><span>Python</span><span>Java</span><span>PHP</span><span>Go</span></div></div><div><span><span></span>复制</span></div></div><pre># V3 接口(签名 + 整包 AES 加密)：sign = md5(signKey + companyCode + userId + timestamp)，请求头用 userId；body 需 AES-128-ECB-PKCS5 加密(密钥 = md5(companyCode+signKey+userId+timestamp) 的 hex 解码 16 字节，密文 URL-safe Base64 无填充)，POST 封装为 {&quot;reqCipherBody&quot;:&quot;&lt;密文&gt;&quot;}，GET 密文放 query 参数 reqCipherBody，并加头 X-Request-Encrypted: true。multipart/form-data 例外：明文表单发送，不加密、不加该头。请替换占位符。
+# 响应处理：当响应头 X-Request-Encrypted: true 时，响应 JSON 的 body 字段为密文(AES-128-ECB-PKCS5，同一密钥)，解密后替换原字段；其余字段为明文。
+# 加密示例中的 sign 与密文均为占位，需替换实际值后运行；可先用文档页「在线调试」验证签名与加密口径。
+# 依赖: openssl、md5sum(coreutils)。macOS 无 md5sum 可改用 \`md5 -q\`；base64 已统一 \`tr -d &#39;\\n&#39;\` 兜底换行差异。
+COMPANY_CODE=&quot;&lt;your_company_code&gt;&quot;
+USER_ID=&quot;&lt;your_user_id&gt;&quot;
+SIGN_KEY=&quot;&lt;your_sign_key&gt;&quot;
+# 毫秒时间戳:POSIX 算术,macOS/GNU date 通用(如需精确毫秒且确认 GNU 环境,可改 date +%s%3N)
+TIMESTAMP=$(($(date +%s) * 1000))
+SIGN=$(printf &#39;%s&#39; &quot;\${SIGN_KEY}\${COMPANY_CODE}\${USER_ID}\${TIMESTAMP}&quot; | md5sum | awk &#39;{print $1}&#39;)
+AES_KEY=$(printf &#39;%s&#39; &quot;\${COMPANY_CODE}\${SIGN_KEY}\${USER_ID}\${TIMESTAMP}&quot; | md5sum | awk &#39;{print $1}&#39;)
+PLAIN=&#39;{&quot;companyCode&quot;:&quot;yunke&quot;,&quot;userId&quot;:&quot;1080&quot;,&quot;wechatType&quot;:1,&quot;loginWechatId&quot;:&quot;wxid_abc123&quot;,&quot;taskName&quot;:&quot;批量加好友任务&quot;,&quot;message&quot;:&quot;你好，我是XX客服&quot;,&quot;label&quot;:&quot;VIP客户&quot;,&quot;permission&quot;:&quot;1&quot;,&quot;eventContentList&quot;:[{&quot;chatRoomId&quot;:&quot;demo-record-1168&quot;,&quot;chatRoomName&quot;:&quot;客户服务群&quot;,&quot;chatRoomMemberList&quot;:[{&quot;wechatId&quot;:&quot;demo-record-1035&quot;,&quot;wechatNumber&quot;:&quot;demo-record-1026&quot;,&quot;wechatNickName&quot;:&quot;张三&quot;,&quot;message&quot;:&quot;你好，我是XX&quot;,&quot;label&quot;:&quot;重点客户&quot;,&quot;permission&quot;:&quot;1&quot;,&quot;remark&quot;:&quot;重要客户&quot;}]}]}&#39;
+CIPHER=$(printf &#39;%s&#39; &quot;$PLAIN&quot; | openssl enc -aes-128-ecb -K &quot;$AES_KEY&quot; -nosalt | base64 | tr -d &#39;\\n&#39; | tr &#39;+/&#39; &#39;-_&#39; | tr -d &#39;=&#39;)
+BODY=&quot;{\\&quot;reqCipherBody\\&quot;:\\&quot;$CIPHER\\&quot;}&quot;
+
+curl -X POST &#39;https://open2.yunkecn.com/open/v3/wll/task/addChatroomFriend&#39; \\
+  -H &quot;X-Request-Encrypted: true&quot; \\
+  -H &quot;company: \${COMPANY_CODE}&quot; \\
+  -H &quot;userId: \${USER_ID}&quot; \\
+  -H &quot;timestamp: \${TIMESTAMP}&quot; \\
+  -H &quot;sign: \${SIGN}&quot; \\
+  -H &quot;Content-Type: application/json&quot; \\
+  -d &quot;$BODY&quot;</pre></div></section></div><div><div>目录</div><div>接口基础信息</div><div>接口描述</div><div>请求参数</div><div>请求示例</div><div>返回结果</div><div>响应示例</div><div>示例代码</div></div></div>`,1))])}const g=n(p,[["render",q]]);export{S as __pageData,g as default};

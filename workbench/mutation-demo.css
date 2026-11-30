@@ -1,0 +1,66 @@
+.mutation-form { display: grid; gap: 16px; }
+.mutation-hint, .mutation-error { margin: 0; padding: 10px 12px; border-radius: 7px; font-size: 13px; line-height: 1.5; }
+.mutation-hint { color: var(--muted); background: #eef3ef; }
+.mutation-error { color: #822722; background: #fae8e5; }
+.mutation-fields { display: grid; gap: 13px; }
+.mutation-field { display: grid; gap: 6px; min-width: 0; font-size: 14px; }
+.mutation-field span b { margin-left: 4px; color: #ad452e; }
+.mutation-field > :is(input:not([type=checkbox]), select, textarea), .mutation-tag-control {
+  width: 100%; min-width: 0; border: 1px solid var(--border, #cdd8d1); border-radius: 7px; padding: 9px 10px; font: inherit; background: #fff;
+}
+.mutation-field textarea { resize: vertical; }
+.mutation-field small { color: var(--muted); }
+.mutation-tag-control { display: grid; gap: 5px; }
+.mutation-tag-control input:not([type=hidden]) { width: 100%; box-sizing: border-box; border: 0; font: inherit; padding: 5px 0; }
+[data-tags-list] { display: flex; flex-wrap: wrap; gap: 5px; }
+[data-tags-list]:empty { display: none; }
+.mutation-tag { border: 0; border-radius: 4px; background: #e5efe8; color: #284d3b; padding: 3px 7px; font: inherit; font-size: 12px; }
+.mutation-actions { display: flex; justify-content: end; gap: 9px; }
+.mutation-records { margin-top: 16px; border: 1px solid var(--border, #d8e1db); border-radius: 9px; padding: 15px; background: #fff; }
+.mutation-records h2 { font-size: 15px; margin: 0 0 9px; }
+.mutation-records ul { list-style: none; padding: 0; margin: 0; }
+.mutation-records li { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid #e7ece8; }
+.mutation-records li span { display: block; margin-top: 4px; overflow-wrap: anywhere; color: var(--muted); font-size: 13px; }
+.mutation-radio {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.mutation-radio legend {
+  margin-bottom: 7px;
+  color: var(--muted, #4b5652);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.mutation-radio-options,
+.org-radio-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.mutation-radio-options label,
+.org-radio-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mutation-radio-options input[type=radio],
+.org-radio-options input[type=radio] {
+  width: auto;
+  min-height: 0;
+  margin: 0;
+}
+.mutation-field-slot[hidden] {
+  display: none;
+}
+
+.mutation-radio-options input[type=checkbox] {
+  width: auto;
+  min-height: 0;
+  margin: 0;
+}
