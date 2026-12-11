@@ -2324,7 +2324,35 @@ body[data-reference="true"] .wb-surface-actions { visibility: hidden; }
 .report-view[data-report-route=interaction] .rv-card { margin-bottom: 12px; border: 1px solid #e4eaf0; border-radius: 6px; }
 .report-view[data-report-route=interaction] .rv-card-head { min-height: 40px; }
 .report-view [data-report-card=overview] .rv-card-head { justify-content: space-between; gap: 12px; }
-.report-view [data-report-card=overview] .rv-card-head a { flex: none; font-size: 12px; }
+.report-view .rv-overview-actions { display: flex; align-items: center; gap: 12px; font-size: 12px; white-space: nowrap; }
+.report-view .rv-overview-group > h3 { margin: 10px var(--rv-gutter) 0; color: #243c54; font-size: 13px; }
+.report-view .rv-overview-group + .rv-overview-group { padding-top: 3px; }
+.report-view .rv-overview-workphone .rv-stats { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.report-view .rv-overview-workphone .rv-stats > article { background: #f4f8fc; border-color: #dce7f1; }
+.report-view .rv-monthly { padding-bottom: 12px; }
+.report-view .rv-monthly .rv-card-head { justify-content: space-between; gap: 12px; }
+.report-view .rv-monthly .rv-card-head button { min-height: 28px; font-size: 12px; }
+.report-view .rv-monthly .rv-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.report-view .rv-monthly .rv-stats > article { background: #f5f9fd; }
+.report-view .rv-monthly-export-status:not(:empty) { margin: 7px var(--rv-gutter) 0; color: #516174; font-size: 12px; }
+.report-view .rv-binding-dialog {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: min(440px, calc(100% - 32px));
+  height: fit-content;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 20px;
+  border: 1px solid #dce7f3;
+  border-radius: 8px;
+  color: var(--rv-ink);
+  box-shadow: 0 14px 40px #1e36522b;
+}
+.report-view .rv-binding-dialog::backdrop { background: #172d4760; }
+.report-view .rv-binding-dialog h3 { margin: 0 0 8px; font-size: 16px; }
+.report-view .rv-binding-dialog .rv-overview-note { margin-inline: 0; }
+.report-view .rv-binding-dialog form { margin-top: 16px; text-align: right; }
 
 .report-view .rv-filters {
   display: grid;
@@ -2565,6 +2593,8 @@ body[data-reference="true"] .wb-surface-actions { visibility: hidden; }
 .report-view .rv-stats article > p { color: #47596c; font-size: 12px; line-height: 1.4; }
 .report-view .rv-stats article > strong { color: #1c354f; font-size: 22px; line-height: 1.2; font-weight: 650; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .report-view .rv-stats article > small { color: #516174; font-size: 11px; }
+.report-view .rv-period-delta[data-delta=rise] > span { color: #ac3632; font-weight: 600; }
+.report-view .rv-period-delta[data-delta=fall] > span { color: #187459; font-weight: 600; }
 .report-view .rv-overview-note { margin: 7px var(--rv-gutter) 0; color: #516174; font-size: 11px; }
 .report-view :is(.rv-stats, [data-report-card=overview]) .metric-review-warning { color: #a52b26; font-size: 11px; white-space: normal; }
 
@@ -2607,7 +2637,6 @@ body[data-reference="true"] .wb-surface-actions { visibility: hidden; }
 .report-view .rv-table-tools { justify-content: space-between; padding: 0 var(--rv-gutter) 9px; }
 .report-view[data-report-route=interaction] .rv-table-tools { padding-block: 6px; }
 .report-view .rv-table-tools-end { margin-left: auto; justify-content: flex-end; }
-.report-view .rv-table-guide { font-size: 12px; }
 .report-view .rv-columns { position: relative; }
 .report-view .rv-columns > summary { display: flex; align-items: center; gap: 6px; list-style: none; }
 .report-view .rv-columns > summary::-webkit-details-marker { display: none; }
@@ -2664,6 +2693,7 @@ body[data-reference="true"] .wb-surface-actions { visibility: hidden; }
 }
 @container report (max-width: 950px) {
   .report-view .rv-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .report-view .rv-overview-workphone .rv-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @container report (max-width: 870px) {
   .report-view .rv-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -2671,6 +2701,7 @@ body[data-reference="true"] .wb-surface-actions { visibility: hidden; }
 }
 @container report (max-width: 670px) {
   .report-view .rv-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .report-view .rv-overview-workphone .rv-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @container report (max-width: 600px) {
   .report-view .rv-report-main { --rv-gutter: 12px; }
@@ -2678,6 +2709,7 @@ body[data-reference="true"] .wb-surface-actions { visibility: hidden; }
 }
 @container report (max-width: 465px) {
   .report-view .rv-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .report-view .rv-monthly .rv-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .report-view .rv-date-group { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
   .report-view .rv-date-group > span:first-child { text-align: left; }
 }
@@ -3242,7 +3274,7 @@ body[data-reference="true"] .wb-surface-actions { visibility: hidden; }
     <div id="app"></div>
   </main>
 </div>
-<script>window.adminMetricDefinitions = {"notes": ["概览与数据列表的同名指标共用筛选和口径。合计按本次查询范围计算，去重人数和比率按全范围重算。", "新增指标按北京时间自然日 T+1 更新；当前开通人数取最新账号名单，与日期无关。确认数据齐备且无事件时记 0，缺数据或分母为 0 显示 —。"], "groups": [{"id": "interaction", "title": "原有互动统计", "route": "interaction", "note": "原报表字段沿用员工日统计。原报表的发送、聊天、回复口径与新增的企微私聊分析各自计算。", "metrics": [{"id": "legacy-invites", "name": "发起申请数", "formula": "所选日期和范围内员工日的主动添加申请次数求和。包含搜索手机号、扫一扫、从微信好友等渠道发出的申请。", "denominator": "计数项，单位次。按员工日汇总字段累加。", "source": "E3SP 数仓员工日表 互动统计员工日表：员工日加好友申请数，列表查询 SUM。", "caveat": "沿用现有数仓统计口径。"}, {"id": "legacy-adds", "name": "新增好友数", "formula": "所选范围员工日新增企微好友关系数求和。原页面口径排除管理员或负责人分配。", "denominator": "计数项，单位个。", "source": "E3SP 员工日表 互动统计员工日表 的 员工日新增好友数。概览、趋势、明细和导出同源。", "caveat": "沿用现有数仓统计口径，员工之间、门店之间不做客户去重。相同筛选下，逐日数相加等于概览值。"}, {"id": "legacy-losses", "name": "流失好友数", "formula": "将所选范围员工日中员工删除或被好友删除的关系数量求和。", "denominator": "计数项，单位个流失关系。", "source": "E3SP 数仓员工日表 互动统计员工日表：员工日流失好友数，列表 SUM。", "caveat": "沿用现有数仓统计口径。"}, {"id": "legacy-inherits", "name": "离职或在职继承好友数", "formula": "对筛选日期区间内员工日的继承好友数求和。", "denominator": "计数项，单位个继承关系。", "source": "E3SP 数仓员工日表 互动统计员工日表：员工日继承好友数，列表 SUM。", "caveat": "原页面提示写当月，SQL 按所选日期求和。字段粒度核实前显示 —。"}, {"id": "legacy-circle-plan", "name": "应发朋友圈次数", "formula": "按业务定义，每次待发布朋友圈计入目标员工人次。查询直接求和员工日的应发人次。", "denominator": "计数项，单位员工×朋友圈任务人次。", "source": "E3SP 数仓员工日表 互动统计员工日表：员工日应发朋友圈数，列表 SUM，概览执行率分母。", "caveat": "沿用现有数仓统计口径。"}, {"id": "legacy-circle-done", "name": "已发朋友圈次数", "formula": "将已发朋友圈的员工日人次求和。", "denominator": "计数项，单位员工×朋友圈任务人次。", "source": "E3SP 数仓员工日表 互动统计员工日表：员工日已发朋友圈数，列表 SUM，概览执行率分子。", "caveat": "沿用现有数仓统计口径。"}, {"id": "legacy-circle-rate", "name": "朋友圈执行率", "formula": "所选范围内已发朋友圈人次合计 ÷ 应发朋友圈人次合计 × 100%。", "denominator": "应发朋友圈人次合计，单位人次。", "source": "E3SP 数仓员工日表 互动统计员工日表：员工日已发朋友圈数 ÷ 员工日应发朋友圈数，工作台报表取数配置 汇总后求比。", "caveat": "沿用原报表汇总求比逻辑，分母为 0 时列表显示 0%。"}, {"id": "legacy-mass-plan", "name": "应发群发次数", "formula": "将员工日群发应发人次求和。原页面范围含全量群发和 SOP 群发。", "denominator": "计数项，单位员工×群发任务人次。", "source": "E3SP 数仓员工日表 互动统计员工日表：员工日应群发数，列表 SUM，概览执行率分母。", "caveat": "沿用现有数仓统计口径。"}, {"id": "legacy-mass-done", "name": "已发群发次数", "formula": "将员工日已发群发人次求和。", "denominator": "计数项，单位员工×群发任务人次。", "source": "E3SP 数仓员工日表 互动统计员工日表：员工日已群发数，列表 SUM，概览执行率分子。", "caveat": "沿用现有数仓统计口径，按员工人次不按收件客户数计。"}, {"id": "legacy-mass-rate", "name": "群发执行率", "formula": "所选范围内已发群发人次合计 ÷ 应发群发人次合计 × 100%。", "denominator": "应发群发人次合计，单位人次。", "source": "E3SP 数仓员工日表 互动统计员工日表：员工日已群发数 ÷ 员工日应群发数，工作台报表取数配置 汇总后求比。", "caveat": "沿用原报表汇总求比逻辑，分母为 0 时列表显示 0%。"}, {"id": "legacy-task-plan", "name": "应发营销任务次数", "formula": "所选范围内，对每名员工每天应该执行的营销任务次数求和。", "denominator": "计数项，单位员工×营销任务人次。", "source": "E3SP 数仓员工日表 互动统计员工日表：员工日应发任务合计，列表 SUM。", "caveat": "沿用现有数仓统计口径。"}, {"id": "legacy-task-done", "name": "已发营销任务次数", "formula": "所选范围内，对每名员工每天已执行的营销任务次数求和。", "denominator": "计数项，单位员工×营销任务人次。", "source": "E3SP 数仓员工日表 互动统计员工日表：员工日已发任务合计，列表 SUM。", "caveat": "沿用现有数仓统计口径。"}, {"id": "legacy-task-rate", "name": "营销任务执行率", "formula": "已发营销任务人次合计 ÷ 应发营销任务人次合计 × 100%。", "denominator": "应发营销任务人次合计，单位人次。", "source": "E3SP 数仓员工日表 互动统计员工日表：员工日已发任务合计 ÷ 员工日应发任务合计，工作台报表取数配置 汇总后求比。", "caveat": "沿用原报表汇总求比逻辑。"}, {"id": "legacy-chats", "name": "聊天总数（原报表）", "formula": "把每天各员工发过消息的单聊数相加。同一单聊跨日产生消息，每天各计一次。", "denominator": "计数项，单位员工×单聊×日。", "source": "E3SP 数仓员工日表 互动统计员工日表：员工日沟通客户数，列表 SUM。", "caveat": "按日累加，适合看聊天量。员工跟进好友数按整个统计期去重。"}, {"id": "legacy-messages", "name": "发送消息数（原报表）", "formula": "把每天各员工在单聊中的发送数相加。", "denominator": "计数项，单位条。", "source": "E3SP 数仓员工日表 互动统计员工日表：员工日发送消息数，列表 SUM。", "caveat": "沿用原表汇总，是否已排除自动欢迎语、群发任务待核实。员工跟进消息条数按新增私聊过滤规则计算。"}, {"id": "legacy-reply", "name": "已回复聊天占比（原报表）", "formula": "日口径为客户当日首发后有员工回复的单聊数 ÷ 客户当日首发单聊数。页面对有值的员工日占比取算术平均。", "denominator": "日值用该员工当天客户首发单聊数；组织或跨日汇总用非空员工日占比行数。", "source": "E3SP 数仓员工日表 互动统计员工日表：员工日回复占比，工作台报表取数配置 对列表 ROUND(AVG(),1)，概览再转为比例。", "caveat": "原报表按员工日占比等权平均，沿用客户先发后的员工回复口径。"}, {"id": "legacy-reply-time", "name": "平均首次回复时长（分钟）", "formula": "员工日口径为客户当日首条消息至员工首次回复的分钟数总和 ÷ 有员工回复的单聊数。页面对员工日均值再取算术平均。", "denominator": "日值用发生员工回复的单聊数；组织或跨日汇总用非空员工日时长行数。", "source": "E3SP 数仓员工日表 互动统计员工日表：员工日首响时长，工作台报表取数配置 列表 AVG，概览 ROUND(AVG(),1)。", "caveat": "只统计有首次回复的样本，缺值显示横线。"}], "displayRules": [{"id": "legacy-period-change", "name": "概览环比", "formula": "环比 = 本期值 − 紧邻的等长上期值。计数和时长按原单位显示差值，比例显示百分点。差值按页面精度显示，四舍五入为零时显示持平。", "denominator": "上期截止在本期开始日前一日；两期沿用相同的组织、营业状态、岗位和员工筛选。", "source": "原报表概览与上期比较逻辑。", "caveat": "两期数据覆盖可比且均有值时才显示；当前存档状态快照及无分母指标不计算环比。"}, {"id": "legacy-rows", "name": "互动报表分页条数", "formula": "按所选展示层级合并员工日数据后，统计符合筛选的结果行数。", "denominator": "计数项，单位行（排除合计行）。", "source": "工作台报表取数配置 门店员工清单 / 员工明细 / 本店员工清单。", "caveat": "数据概览与明细列表使用同一查询条件。"}, {"id": "legacy-update-time", "name": "数据截止时间", "formula": "展示本次查询对应批次的最大可统计日期。", "denominator": "日期提示。", "source": "数据组发布批次截止日期。", "caveat": "正式环境取最近一次 T+1 发布日期。"}]}, {"id": "execution", "title": "任务执行明细", "route": "execution", "note": "现有记录为员工级任务执行明细，按总部任务生成日期查询。", "metrics": [{"id": "execution-task-created", "name": "总部任务生成时间", "formula": "按总部生成任务的时间归入所选日期，起止日全天计入。", "denominator": "时间字段；每行对应一笔员工任务执行明细。", "source": "E3SP 数仓 营销任务执行明细：总部任务生成日期。", "caveat": "日期筛选按任务生成归期，跨日执行按生成日进入列表。"}, {"id": "execution-task-name", "name": "任务名称", "formula": "显示该员工应执行的总部任务名称。", "denominator": "文本字段，无分母。", "source": "E3SP 数仓 营销任务执行明细：task_name。", "caveat": "不同员工可显示同一总部任务名称。"}, {"id": "execution-task-type", "name": "任务类型", "formula": "按任务的业务类型显示和筛选，支持朋友圈、群发。", "denominator": "分类字段。", "source": "E3SP 数仓 营销任务执行明细：任务类型字段。", "caveat": "沿用现有数仓任务归类。"}, {"id": "execution-exec-status", "name": "执行状态", "formula": "在有效期内完成的任务显示已执行，未完成或逾期执行的任务显示未执行。", "denominator": "状态字段；样本粒度为员工任务明细。", "source": "E3SP 数仓 营销任务执行明细：执行状态字段。", "caveat": "沿用现有数仓状态生成逻辑。"}, {"id": "execution-exec-time", "name": "执行时间", "formula": "显示员工在有效期内完成任务的时间，未完成或逾期执行时显示横线。", "denominator": "时间字段；仅已执行任务提供可用完成时间。", "source": "E3SP 数仓 营销互动明细 / 营销任务执行明细：执行时间字段。", "caveat": "未完成或逾期执行显示横线。"}], "displayRules": [{"id": "execution-rows", "name": "执行明细分页条数", "formula": "统计当前筛选命中的任务执行明细记录行。", "denominator": "计数项，单位行。", "source": "E3SP 数仓 营销任务执行明细：任务执行明细 返回 records。", "caveat": "同一总部任务分配多人会生成多条记录。"}, {"id": "execution-update-time", "name": "数据截止时间", "formula": "展示本地/批次数据的最大可查询日期。", "denominator": "日期提示。", "source": "数据组发布批次截止日期。", "caveat": "正式环境取最近一次发布日期。"}]}, {"id": "diagnosis", "title": "新增企微沟通统计", "route": "interaction", "note": "跟进和咨询按数据组核验后选定的企微私聊明细计算。排除自动欢迎语、群发任务、系统提示、删除及撤回，计入符合统计条件的文字、图片、链接、语音条和企微通话。", "metrics": [{"id": "diag-active", "name": "企微跟进员工数", "formula": "统计期内至少向一位客户发过有效企微私聊的员工人数，按所选范围去重。", "denominator": "人数，无分母。", "source": "企微私聊明细，取数范围见交付与联调。", "caveat": "组织汇总按整期去重。趋势按日去重，日人数相加得到员工跟进人天。", "section": "员工跟进"}, {"id": "ops-follow-friends", "name": "员工跟进好友数", "formula": "统计期内，每名员工发过有效消息的好友去重计数。组织汇总时加总各员工的好友数。", "denominator": "计数项。员工明细计人，组织合计计员工–好友关系对数。", "source": "企微私聊明细，取数范围见交付与联调。", "caveat": "同一员工多天联系同一好友计 1 对，两名员工联系同一好友计 2 对。", "section": "员工跟进"}, {"id": "ops-follow-days", "name": "员工跟进天数", "formula": "员工当天至少向一位好友发过有效消息，计 1 天。汇总时加总各员工的天数。", "denominator": "计数项，按员工–自然日去重。", "source": "企微私聊明细，取数范围见交付与联调。", "caveat": "员工行计天，组织汇总计人天。等于逐日跟进员工数相加。", "section": "员工跟进"}, {"id": "ops-follow-messages", "name": "员工跟进消息条数", "formula": "统计期内，员工向企微好友发出的有效消息按唯一消息标识去重计数（排除自动欢迎语、群发任务、系统提示及撤回消息）。", "denominator": "无分母，按有效外向消息计条。", "source": "企微私聊明细，取数范围见交付与联调。", "caveat": "符合统计条件的企微通话计入，同一次通话只计 1 次。按联调确认的覆盖、状态和去重规则处理。", "section": "员工跟进"}, {"id": "diag-evidence-reply-customers", "name": "有同日回复的客户数", "formula": "员工发出有效消息后当天回复过的客户人数。整个统计期按客户去重，跨日或回复多名员工均计 1 人。", "denominator": "计数项，单位为人。", "source": "企微私聊明细，取数范围见交付与联调。", "caveat": "同日客户回复率的分子按员工–好友–自然日组数计算。跨账号统计客户人数需统一外部联系人主键。", "section": "客户咨询与回复"}, {"id": "ops-follow-reply-rate", "name": "同日客户回复率", "formula": "发出有效消息后有好友同日回复的员工–好友–自然日组数 ÷ 发过有效消息的组数 × 100%。", "denominator": "有员工有效发送的员工–好友–自然日组数。按查询范围累计分子分母后计算。", "source": "企微私聊明细，取数范围见交付与联调。", "caveat": "看员工发送后的客户回复。分母为 0 显示 —。", "section": "客户咨询与回复"}, {"id": "ops-follow-inquiry-days", "name": "客户咨询天数", "formula": "按员工–好友–自然日判定，当天首条有效对客消息由客户发起即计为客户主动咨询。员工当天有至少一位好友主动咨询计 1 天。", "denominator": "无分母。按员工–自然日去重，组织汇总计人天。", "source": "企微私聊明细，取数范围见交付与联调。", "caveat": "客户当天仅回复员工发起的话题不计入首发咨询。", "section": "客户咨询与回复"}, {"id": "ops-follow-inquiry-messages", "name": "客户咨询消息条数", "formula": "统计客户主动发起组的首轮消息条数，即当天员工首次有效回复之前该好友发出的有效消息数（当天未回复则计该组当日客户有效消息总数）。", "denominator": "无分母。按消息唯一标识去重计条。", "source": "企微私聊明细，取数范围见交付与联调。", "caveat": "员工首次有效回复之后的客户消息暂不计入首轮；是否扩展到多轮或跨日由运营定版。", "section": "客户咨询与回复"}, {"id": "diag-opening", "name": "当前已开通会话存档员工数", "formula": "当前已开通会话存档的账号关联到所选授权门店员工后，按员工 ID 去重计数（一人多号计 1 人）。", "denominator": "计数项，单位为人，无分母。", "source": "首选工作台 会话存档已开通成员查询；缺映射时用「查询企业微信内部联系人」 的 msgaudit=2 核对。", "caveat": "组织汇总显示人数，员工明细显示开通状态。按查询时点取值。", "section": "触达与存档"}, {"id": "diag-employee-archive-state", "name": "当前会话存档", "formula": "按员工核对已归属的企微账号，任一账号已开通即显示已开通，全部未开通显示未开通。", "denominator": "状态字段，无分母。", "source": "首选工作台 会话存档已开通成员查询；缺映射时用「查询企业微信内部联系人」 核对。", "caveat": "账号未映射或状态缺失时显示 —。取查询时点的开通状态。", "section": "触达与存档"}, {"id": "diag-contacted", "name": "企微触达客户数", "formula": "先从有效企微私聊中排除员工执行运营下发任务发出的消息，再对至少收到 1 条员工自主发送消息的客户去重。", "denominator": "人数，无分母。仅收到任务消息时不计，另有自主发送时计 1 人。", "source": "数据组选定的企微私聊明细主源及可核对的消息来源标识或任务消息映射。", "caveat": "明细和导出暂隐藏此列。待取得消息来源字段或任务消息映射，并核验可排除运营任务发送后再展示。", "section": "触达与存档"}], "displayRules": [{"id": "diag-daily-trend", "name": "企微沟通逐日趋势", "formula": "按北京时间自然日展示企微跟进员工数、同日客户回复率、员工跟进消息条数、客户咨询消息条数和新增好友数。", "denominator": "按日计算。每日跟进员工数累加等于期间员工跟进天数，每日新增好友数相加等于概览新增好友数。", "source": "跟进和咨询取选定的企微私聊明细主源。新增好友数沿用概览的员工日表 员工日新增好友数。", "caveat": "整期去重人数按整期算。缺数据或分母为 0 显示 —。新增好友按自身可用日期展示。"}]}], "handoff": {"steps": [{"title": "1. 数据组查现表", "text": "数据组先核现有存档 企微工作台会话存档表 在授权范围内的双向记录覆盖、消息类型和来源。满足要求直接复用。否则验证「增量查询企微聊天记录」，满足要求后作为该范围唯一的私聊明细主源。"}, {"title": "2. 联调待确认项", "text": "与云客、运营按下表核对消息来源、数据覆盖与映射、通话和咨询规则。"}, {"title": "3. 数仓 T+1 加工与对账", "text": "数据组按北京时间业务日清洗聚合，抽样对账后发布 T+1 结果。已入库明细支持按日重算。若选用 「增量查询企微聊天记录」，失败按已保存游标续拉，历史回拉范围及起始游标由云客确认。"}, {"title": "4. 开发展示", "text": "工作台按权限读取已发布结果表，E3SP 卡片、趋势、列表和导出共用同一查询参数与数据版本。"}], "pendingChecks": [{"item": "逐条消息来源", "owner": "云客、数据组", "detail": "用授权样本验证来源字段或任务回执与消息 ID 的稳定映射，逐条区分自动欢迎语、群发任务及员工执行运营下发任务。云客已回复可定开支持，现有接口字段尚未证明。", "impact": "六项企微沟通指标排除自动欢迎语、群发任务。企微触达客户数还需排除员工执行运营任务的发送。"}, {"item": "授权范围、覆盖与映射", "owner": "数据组", "detail": "核对授权账号、日期覆盖、双向事件、消息类型及员工和好友归属。现表未达标时验证 「增量查询企微聊天记录」 同范围的数据，缺映射时按需核对 「查询企业微信内部联系人」 或 「批量拉取客户列表」。", "impact": "决定选用哪个私聊明细主源，以及哪些组织和日期可以出数。"}, {"item": "企微通话和首轮咨询", "owner": "数据组、云客、运营", "detail": "企微通话按运营口径计入。验证主源的通话覆盖、方向和状态。主源缺通话事件时核 「查询企业微信长语音通话」，并验证同一通话跨源去重。咨询首轮边界由运营确认。", "impact": "决定通话如何纳入有效事件、是否需要 「查询企业微信长语音通话」，以及咨询消息条数的计算范围。"}], "contract": "结果输出字段约定：指标编码、统计起止日、组织/员工键、岗位、数值、分子分母（比率项）及数据截止时间；同一快照供概览、趋势、明细和导出使用。", "gate": "正式上线前由数据组抽取同一门店样本对账通过后发布，缺数据或分母为 0 显示 —。", "cases": [{"name": "原有互动统计", "inputs": "员工日表 互动统计员工日表。", "expected": "两个员工日分别为 1/1、1/9 回复，旧报表已回复占比为 (100% + 11.1%) ÷ 2 ≈ 55.6%。", "check": "沿用原 SQL 汇总规则核对。"}, {"name": "任务执行明细", "inputs": "员工任务明细 营销任务执行明细。", "expected": "同一任务分派 2 名员工（甲已执行、乙逾期），筛选全部返回 2 行，筛选未执行返回 1 行。", "check": "核对任务生成日期、执行状态及执行时间横线。"}, {"name": "当前开通会话存档", "inputs": "工作台开启名单（必要时核对「查询企业微信内部联系人」）。", "expected": "3 个开启账号归属 2 名员工时，开通员工数计 2 人。", "check": "核对一人多号去重。"}, {"name": "新口径的跟进与同日回复", "inputs": "同一员工与同一好友：1 日员工发有效消息 2 条且客户同日回复；5 日员工发 4 条未获回复；另有欢迎语、群发各 1 条。", "expected": "跟进好友数 1、跟进天数 2、跟进消息条数 6、同日客户回复率 1/2 = 50%。", "check": "欢迎语与群发均排除；好友跨日去重、天数按员工自然日去重。"}, {"name": "客户主动咨询", "inputs": "同一员工与同一好友：1 日客户先发 2 条，员工回复后客户再发 1 条；5 日客户先发 1 条未获回复。", "expected": "客户咨询天数 2、客户咨询消息条数 3（员工首回前首轮）。", "check": "核对首轮截断与跨日边界。"}, {"name": "企微触达客户数", "inputs": "同一员工与客户同日有运营任务发送和自主发送各 1 条。", "expected": "仅有任务发送记 0；至少有 1 条确认自主发送记 1。", "check": "待云客落实任务消息来源标识后验收。"}]}, "warehouse": {"columns": ["指标或数据", "取数结论", "现有表及字段", "加工与对账", "云客接口依赖"], "rows": [["原有互动报表、任务执行明细", "直接沿用", "互动统计员工日表、营销任务执行明细", "直接复用原报表查询与 SQL 口径。", "无需新增云客接口。"], ["当前已开通会话存档员工数", "复用工作台名单", "企微工作台员工表（企微成员标识、员工编号、门店编码）+ 会话存档已开通成员查询", "按授权门店关联员工后去重，取最新开通状态。", "按需备选：现表缺映射时用 「查询企业微信内部联系人」 核对。"], ["员工跟进、客户咨询与回复", "按同一授权范围固定选择一个私聊明细主源", "先查 企微工作台会话存档表（msgid、seq、收发方、send_time、roomid）", "先核双向覆盖和来源。按员工–好友–自然日加工后抽样对账。跟进与咨询排除自动欢迎语、群发任务，触达还排除员工执行运营任务的发送。", "现表未达标时验证 「增量查询企微聊天记录」 作为主源。缺通话事件且可核对去重时评估 「查询企业微信长语音通话」。"], ["新增好友数", "统一沿用原互动报表", "互动统计员工日表：员工日新增好友数", "按员工与业务日累加，排除管理员或负责人分配。", "无需新增云客接口。「批量拉取客户列表」 只在缺客户关系映射时按需核对。"]], "note": "原有报表继续使用现有数仓。新增跟进和咨询先核现有私聊存档，按授权范围选定一个明细主源。", "reviewByRow": {}}, "reviewIssues": {}}
+<script>window.adminMetricDefinitions = {"notes": ["概览与数据列表的同名指标共用已生效筛选。合计在本次查询范围内按各指标口径重算。", "企微沟通指标按北京时间自然日 T+1 更新，存档开通状态取最新账号名单，月度指标按自然月使用已扎账数据。确认数据齐备且无事件的计数为 0，缺失数据或无有效分母的结果显示 —。"], "groups": [{"id": "interaction", "title": "原有互动统计", "route": "interaction", "note": "原报表字段沿用员工日统计。原报表的发送、聊天、回复口径与新增的企微私聊分析各自计算。", "metrics": [{"id": "legacy-invites", "name": "发起申请数", "formula": "所选日期和范围内员工日的主动添加申请次数求和。包含搜索手机号、扫一扫、从微信好友等渠道发出的申请。", "denominator": "计数项，单位次。按员工日汇总字段累加。", "source": "E3SP 数仓员工日表 互动统计员工日表：员工日加好友申请数，列表查询 SUM。", "caveat": "沿用现有数仓统计口径。"}, {"id": "legacy-adds", "name": "新增好友数", "formula": "所选范围员工日新增企微好友关系数求和。原页面口径排除管理员或负责人分配。", "denominator": "计数项，单位个。", "source": "E3SP 员工日表 互动统计员工日表 的 员工日新增好友数。概览、趋势、明细和导出同源。", "caveat": "沿用现有数仓统计口径，员工之间、门店之间不做客户去重。相同筛选下，逐日数相加等于概览值。"}, {"id": "legacy-losses", "name": "流失好友数", "formula": "将所选范围员工日中员工删除或被好友删除的关系数量求和。", "denominator": "计数项，单位个流失关系。", "source": "E3SP 数仓员工日表 互动统计员工日表：员工日流失好友数，列表 SUM。", "caveat": "沿用现有数仓统计口径。"}, {"id": "legacy-inherits", "name": "离职或在职继承好友数", "formula": "对筛选日期区间内员工日的继承好友数求和。", "denominator": "计数项，单位个继承关系。", "source": "E3SP 数仓员工日表 互动统计员工日表：员工日继承好友数，列表 SUM。", "caveat": "原页面提示写当月，SQL 按所选日期求和。字段粒度核实前显示 —。"}, {"id": "legacy-circle-plan", "name": "应发朋友圈次数", "formula": "按业务定义，每次待发布朋友圈计入目标员工人次。查询直接求和员工日的应发人次。", "denominator": "计数项，单位员工×朋友圈任务人次。", "source": "E3SP 数仓员工日表 互动统计员工日表：员工日应发朋友圈数，列表 SUM，概览执行率分母。", "caveat": "沿用现有数仓统计口径。"}, {"id": "legacy-circle-done", "name": "已发朋友圈次数", "formula": "将已发朋友圈的员工日人次求和。", "denominator": "计数项，单位员工×朋友圈任务人次。", "source": "E3SP 数仓员工日表 互动统计员工日表：员工日已发朋友圈数，列表 SUM，概览执行率分子。", "caveat": "沿用现有数仓统计口径。"}, {"id": "legacy-circle-rate", "name": "朋友圈执行率", "formula": "所选范围内已发朋友圈人次合计 ÷ 应发朋友圈人次合计 × 100%。", "denominator": "应发朋友圈人次合计，单位人次。", "source": "E3SP 数仓员工日表 互动统计员工日表：员工日已发朋友圈数 ÷ 员工日应发朋友圈数，工作台报表取数配置 汇总后求比。", "caveat": "沿用原报表汇总求比逻辑，分母为 0 时列表显示 0%。"}, {"id": "legacy-mass-plan", "name": "应发群发次数", "formula": "将员工日群发应发人次求和。原页面范围含全量群发和 SOP 群发。", "denominator": "计数项，单位员工×群发任务人次。", "source": "E3SP 数仓员工日表 互动统计员工日表：员工日应群发数，列表 SUM，概览执行率分母。", "caveat": "沿用现有数仓统计口径。"}, {"id": "legacy-mass-done", "name": "已发群发次数", "formula": "将员工日已发群发人次求和。", "denominator": "计数项，单位员工×群发任务人次。", "source": "E3SP 数仓员工日表 互动统计员工日表：员工日已群发数，列表 SUM，概览执行率分子。", "caveat": "沿用现有数仓统计口径，按员工人次不按收件客户数计。"}, {"id": "legacy-mass-rate", "name": "群发执行率", "formula": "所选范围内已发群发人次合计 ÷ 应发群发人次合计 × 100%。", "denominator": "应发群发人次合计，单位人次。", "source": "E3SP 数仓员工日表 互动统计员工日表：员工日已群发数 ÷ 员工日应群发数，工作台报表取数配置 汇总后求比。", "caveat": "沿用原报表汇总求比逻辑，分母为 0 时列表显示 0%。"}, {"id": "legacy-task-plan", "name": "应发营销任务次数", "formula": "所选范围内，对每名员工每天应该执行的营销任务次数求和。", "denominator": "计数项，单位员工×营销任务人次。", "source": "E3SP 数仓员工日表 互动统计员工日表：员工日应发任务合计，列表 SUM。", "caveat": "沿用现有数仓统计口径。"}, {"id": "legacy-task-done", "name": "已发营销任务次数", "formula": "所选范围内，对每名员工每天已执行的营销任务次数求和。", "denominator": "计数项，单位员工×营销任务人次。", "source": "E3SP 数仓员工日表 互动统计员工日表：员工日已发任务合计，列表 SUM。", "caveat": "沿用现有数仓统计口径。"}, {"id": "legacy-task-rate", "name": "营销任务执行率", "formula": "已发营销任务人次合计 ÷ 应发营销任务人次合计 × 100%。", "denominator": "应发营销任务人次合计，单位人次。", "source": "E3SP 数仓员工日表 互动统计员工日表：员工日已发任务合计 ÷ 员工日应发任务合计，工作台报表取数配置 汇总后求比。", "caveat": "沿用原报表汇总求比逻辑。"}, {"id": "legacy-chats", "name": "聊天总数（原报表）", "formula": "把每天各员工发过消息的单聊数相加。同一单聊跨日产生消息，每天各计一次。", "denominator": "计数项，单位员工×单聊×日。", "source": "E3SP 数仓员工日表 互动统计员工日表：员工日沟通客户数，列表 SUM。", "caveat": "按日累加，适合看聊天量。员工跟进好友数按整个统计期去重。"}, {"id": "legacy-messages", "name": "发送消息数（原报表）", "formula": "把每天各员工在单聊中的发送数相加。", "denominator": "计数项，单位条。", "source": "E3SP 数仓员工日表 互动统计员工日表：员工日发送消息数，列表 SUM。", "caveat": "沿用原表汇总，是否已排除自动欢迎语、群发任务待核实。员工跟进消息条数按新增私聊过滤规则计算。"}, {"id": "legacy-reply", "name": "已回复聊天占比（原报表）", "formula": "日口径为客户当日首发后有员工回复的单聊数 ÷ 客户当日首发单聊数。页面对有值的员工日占比取算术平均。", "denominator": "日值用该员工当天客户首发单聊数；组织或跨日汇总用非空员工日占比行数。", "source": "E3SP 数仓员工日表 互动统计员工日表：员工日回复占比，工作台报表取数配置 对列表 ROUND(AVG(),1)，概览再转为比例。", "caveat": "原报表按员工日占比等权平均，沿用客户先发后的员工回复口径。"}, {"id": "legacy-reply-time", "name": "平均首次回复时长（分钟）", "formula": "员工日口径为客户当日首条消息至员工首次回复的分钟数总和 ÷ 有员工回复的单聊数。页面对员工日均值再取算术平均。", "denominator": "日值用发生员工回复的单聊数；组织或跨日汇总用非空员工日时长行数。", "source": "E3SP 数仓员工日表 互动统计员工日表：员工日首响时长，工作台报表取数配置 列表 AVG，概览 ROUND(AVG(),1)。", "caveat": "只统计有首次回复的样本，缺值显示横线。"}], "displayRules": [{"id": "legacy-period-change", "name": "概览环比", "formula": "环比 = 本期值 − 紧邻的等长上期值。计数和时长按原单位显示差值，比例显示百分点。差值按页面精度显示，四舍五入为零时显示持平。", "denominator": "上期截止在本期开始日前一日；两期沿用相同的组织、营业状态、岗位和员工筛选。", "source": "原报表概览与上期比较逻辑。", "caveat": "两期数据覆盖可比且均有值时才显示；当前存档状态快照及无分母指标不计算环比。"}, {"id": "legacy-rows", "name": "互动报表分页条数", "formula": "按所选展示层级合并员工日数据后，统计符合筛选的结果行数。", "denominator": "计数项，单位行（排除合计行）。", "source": "工作台报表取数配置 门店员工清单 / 员工明细 / 本店员工清单。", "caveat": "数据概览与明细列表使用同一查询条件。"}, {"id": "legacy-update-time", "name": "数据截止时间", "formula": "展示本次查询对应批次的最大可统计日期。", "denominator": "日期提示。", "source": "数据组发布批次截止日期。", "caveat": "正式环境取最近一次 T+1 发布日期。"}]}, {"id": "execution", "title": "任务执行明细", "route": "execution", "note": "现有记录为员工级任务执行明细，按总部任务生成日期查询。", "metrics": [{"id": "execution-task-created", "name": "总部任务生成时间", "formula": "按总部生成任务的时间归入所选日期，起止日全天计入。", "denominator": "时间字段；每行对应一笔员工任务执行明细。", "source": "E3SP 数仓 营销任务执行明细：总部任务生成日期。", "caveat": "日期筛选按任务生成归期，跨日执行按生成日进入列表。"}, {"id": "execution-task-name", "name": "任务名称", "formula": "显示该员工应执行的总部任务名称。", "denominator": "文本字段，无分母。", "source": "E3SP 数仓 营销任务执行明细：task_name。", "caveat": "不同员工可显示同一总部任务名称。"}, {"id": "execution-task-type", "name": "任务类型", "formula": "按任务的业务类型显示和筛选，支持朋友圈、群发。", "denominator": "分类字段。", "source": "E3SP 数仓 营销任务执行明细：任务类型字段。", "caveat": "沿用现有数仓任务归类。"}, {"id": "execution-exec-status", "name": "执行状态", "formula": "在有效期内完成的任务显示已执行，未完成或逾期执行的任务显示未执行。", "denominator": "状态字段；样本粒度为员工任务明细。", "source": "E3SP 数仓 营销任务执行明细：执行状态字段。", "caveat": "沿用现有数仓状态生成逻辑。"}, {"id": "execution-exec-time", "name": "执行时间", "formula": "显示员工在有效期内完成任务的时间，未完成或逾期执行时显示横线。", "denominator": "时间字段；仅已执行任务提供可用完成时间。", "source": "E3SP 数仓 营销互动明细 / 营销任务执行明细：执行时间字段。", "caveat": "未完成或逾期执行显示横线。"}], "displayRules": [{"id": "execution-rows", "name": "执行明细分页条数", "formula": "统计当前筛选命中的任务执行明细记录行。", "denominator": "计数项，单位行。", "source": "E3SP 数仓 营销任务执行明细：任务执行明细 返回 records。", "caveat": "同一总部任务分配多人会生成多条记录。"}, {"id": "execution-update-time", "name": "数据截止时间", "formula": "展示本地/批次数据的最大可查询日期。", "denominator": "日期提示。", "source": "数据组发布批次截止日期。", "caveat": "正式环境取最近一次发布日期。"}]}, {"id": "diagnosis", "title": "新增企微沟通统计", "route": "interaction", "note": "跟进和咨询按数据组核验后选定的企微私聊明细计算。排除自动欢迎语、群发任务、系统提示、删除及撤回，计入符合统计条件的文字、图片、链接、语音条和企微通话。", "metrics": [{"id": "diag-active", "name": "企微跟进员工数", "formula": "统计期内至少向一位客户发过有效企微私聊的员工人数，按所选范围去重。", "denominator": "人数，无分母。", "source": "企微私聊明细，取数范围见交付与联调。", "caveat": "组织汇总按整期去重。趋势按日去重，日人数相加得到员工跟进人天。", "section": "员工跟进"}, {"id": "ops-follow-friends", "name": "员工跟进好友数", "formula": "统计期内，每名员工发过有效消息的好友去重计数。组织汇总时加总各员工的好友数。", "denominator": "计数项。员工明细计人，组织合计计员工–好友关系对数。", "source": "企微私聊明细，取数范围见交付与联调。", "caveat": "同一员工多天联系同一好友计 1 对，两名员工联系同一好友计 2 对。", "section": "员工跟进"}, {"id": "ops-follow-days", "name": "员工跟进天数", "formula": "员工当天至少向一位好友发过有效消息，计 1 天。汇总时加总各员工的天数。", "denominator": "计数项，按员工–自然日去重。", "source": "企微私聊明细，取数范围见交付与联调。", "caveat": "员工行计天，组织汇总计人天。等于逐日跟进员工数相加。", "section": "员工跟进"}, {"id": "ops-follow-messages", "name": "员工跟进消息条数", "formula": "统计期内，员工向企微好友发出的有效消息按唯一消息标识去重计数（排除自动欢迎语、群发任务、系统提示及撤回消息）。", "denominator": "无分母，按有效外向消息计条。", "source": "企微私聊明细，取数范围见交付与联调。", "caveat": "符合统计条件的企微通话计入，同一次通话只计 1 次。按联调确认的覆盖、状态和去重规则处理。", "section": "员工跟进"}, {"id": "diag-evidence-reply-customers", "name": "有同日回复的客户数", "formula": "员工发出有效消息后当天回复过的客户人数。整个统计期按客户去重，跨日或回复多名员工均计 1 人。", "denominator": "计数项，单位为人。", "source": "企微私聊明细，取数范围见交付与联调。", "caveat": "同日客户回复率的分子按员工–好友–自然日组数计算。跨账号统计客户人数需统一外部联系人主键。", "section": "客户咨询与回复"}, {"id": "ops-follow-reply-rate", "name": "同日客户回复率", "formula": "每天先将员工发出有效消息后获好友同日回复的员工–好友组数，除以当天员工有有效发送的组数，再乘以 100%。多日统计取各可计算日的回复率平均值。", "denominator": "每日分母为当天至少有一次员工有效发送的员工–好友组数。多日平均的分母为数据已齐且每日分母大于 0 的日期数。", "source": "企微私聊明细，取数范围见交付与联调。", "caveat": "每个可计算日等权。有有效发送且没有同日回复的日期以 0% 计入。缺数据与没有有效发送的日期不纳入平均。无可计算日显示 —。", "section": "客户咨询与回复"}, {"id": "ops-follow-inquiry-customers", "name": "客户咨询人数", "formula": "统计期内，向员工发送过至少一条有效企微私聊的客户，按客户去重计人数。客户主动发送、回复员工消息或在员工回复后再次发送，均计入。", "denominator": "计数项，单位为人。逐日趋势在当天去重，周期汇总在整个查询范围内重新去重。", "source": "选定的企微私聊明细及统一外部联系人主键，取数范围见交付与联调。", "caveat": "纳入范围与「客户发送条数」一致。同一客户跨日发送或发给多位员工，整期仍计 1 人。各日人数不可直接相加作为周期值。", "section": "客户咨询与回复"}, {"id": "ops-follow-inquiry-days", "name": "客户咨询天数", "formula": "按员工–好友–自然日判定，当天首条有效对客消息由客户发起即计为客户主动咨询。员工当天有至少一位好友主动咨询计 1 天。", "denominator": "无分母。按员工–自然日去重，组织汇总计人天。", "source": "企微私聊明细，取数范围见交付与联调。", "caveat": "客户当天仅回复员工发起的话题不计入咨询天数。该字段沿用首发口径，客户咨询人数和客户发送条数则统计全部有效客户发送。", "section": "客户咨询与回复"}, {"id": "ops-follow-inquiry-messages", "name": "客户发送条数", "formula": "统计期内，按消息唯一标识去重，计算客户发送给员工的全部有效企微私聊条数。员工先发后客户回复、员工回复后客户继续发送的消息均计入。", "denominator": "计数项，单位条。按收发方向取客户发给员工的有效私聊。", "source": "企微私聊明细，取数范围见交付与联调。", "caveat": "含客户主动咨询和客户回复。按联调规则计入符合条件的企微通话，同一次计 1 次。", "section": "客户咨询与回复"}, {"id": "ops-workphone-wecom-opened-employees", "name": "使用企业微信数", "formula": "在所选统计日内，统计至少一次通过工作手机打开企业微信的员工人数。按员工去重，同一个人同日多次打开只计 1 人。", "denominator": "日计数项，单位为人。按当日已授权且可归属的设备事件计数。", "source": "待云客确认能否提供带业务日期和员工或设备归属的企微打开事件或员工日标记。", "caveat": "卡片标注「云客待确认」，未取得已核实的数据前留空。打开企业微信、保持登录和发消息各自统计。联调需核对应用前后台判定和员工归属。", "section": "工作手机使用"}, {"id": "ops-monthly-added-friend-follow-days", "name": "当月新增好友月累跟进天数", "formula": "对当月新增的每条员工与好友关系，从添加日至该月已扎账截止日，当天员工至少主动发送或亲自回复一条有效私聊就计 1 天，再加总所有关系的天数。", "denominator": "计数项，单位天。按员工、好友、自然日去重。同一员工当天跟进两位符合条件的好友，各计 1 天。", "source": "待核现有新增好友关系明细与选定企微私聊明细，按员工、好友和业务日关联。", "caveat": "与「当月新增好友」使用同一批新增好友、授权组织、人员筛选和已扎账截止日。确认数据齐全且未跟进的好友记 0 天。", "section": "当月数据概览"}, {"id": "ops-monthly-added-friends", "name": "当月新增好友", "formula": "沿用原报表「新增好友数」口径，汇总自然月 1 日至该月已扎账截止日的新增好友。排除离职或在职继承的好友。", "denominator": "计数项，按原报表的员工与好友关系计数。不同员工添加同一好友分别计入。", "source": "原互动报表员工日统计的 员工日新增好友数。数据组核对离职或在职继承排除规则，并用新增好友明细识别可关联合规私聊的同一批好友。", "caveat": "同时沿用原报表排除管理员或负责人分配的规则。正式出数需核验按员工、好友和添加日关联的明细与原报表口径一致。", "section": "当月数据概览"}, {"id": "ops-monthly-added-friend-average-follow-days", "name": "企微跟进天数", "formula": "当月新增好友月累跟进天数 ÷ 当月新增好友。", "denominator": "当月新增的员工与好友关系数，包括已确认没有跟进的关系。", "source": "使用同一批次的新增好友关系和跟进统计。", "caveat": "表示平均每条新增好友关系的跟进天数。当月新增好友为 0 或所需数据缺失时，卡片显示 —，CSV 对应单元格留空。", "section": "当月数据概览"}, {"id": "diag-opening", "name": "当前已开通会话存档员工数", "formula": "当前已开通会话存档的账号关联到所选授权门店员工后，按员工 ID 去重计数（一人多号计 1 人）。", "denominator": "计数项，单位为人，无分母。", "source": "首选工作台 会话存档已开通成员查询；缺映射时用「查询企业微信内部联系人」 的 msgaudit=2 核对。", "caveat": "组织汇总显示人数，员工明细显示开通状态。按查询时点取值。", "section": "触达与存档"}, {"id": "diag-employee-archive-state", "name": "当前会话存档", "formula": "按员工核对已归属的企微账号，任一账号已开通即显示已开通，全部未开通显示未开通。", "denominator": "状态字段，无分母。", "source": "首选工作台 会话存档已开通成员查询；缺映射时用「查询企业微信内部联系人」 核对。", "caveat": "账号未映射或状态缺失时显示 —。取查询时点的开通状态。", "section": "触达与存档"}, {"id": "diag-contacted", "name": "企微触达客户数", "formula": "先从有效企微私聊中排除员工执行运营下发任务发出的消息，再对至少收到 1 条员工自主发送消息的客户去重。", "denominator": "人数，无分母。仅收到任务消息时不计，另有自主发送时计 1 人。", "source": "数据组选定的企微私聊明细主源及可核对的消息来源标识或任务消息映射。", "caveat": "明细和导出暂隐藏此列。待取得消息来源字段或任务消息映射，并核验可排除运营任务发送后再展示。", "section": "触达与存档"}], "displayRules": [{"id": "ops-monthly-overview-export", "name": "当月数据概览与导出", "formula": "按自然月统计至各月的已扎账截止日，沿用当前生效的权限、组织与人员筛选。月度概览使用最新已扎账月份，独立 CSV 按可用月份导出，最近月份在前。", "denominator": "每个可用月份一行。", "source": "同一月度查询结果用于卡片和独立 CSV。", "caveat": "CSV 顺序为「月份」「当月新增好友月累跟进天数」「当月新增好友」「企微跟进天数」。缺数据的单元格留空，三个卡片保留各自的计算说明。"}, {"id": "diag-daily-trend", "name": "企微沟通逐日趋势", "formula": "按北京时间自然日展示企微跟进员工数、同日客户回复率、员工跟进消息条数、客户发送条数、客户咨询人数和新增好友数。", "denominator": "按日计算。每日跟进员工数累加等于期间员工跟进天数，每日新增好友数相加等于概览新增好友数。同日客户回复率按可计算的日期等权汇总。", "source": "跟进和咨询取选定的企微私聊明细主源。新增好友数沿用概览的员工日表 员工日新增好友数。", "caveat": "客户咨询人数逐日按客户去重，整期在同一查询范围内重新去重。缺数据或没有有效分母的日期显示 —。新增好友按自身可用日期展示。"}]}], "handoff": {"steps": [{"title": "1. 数据组查现表", "text": "数据组先核现有存档 企微工作台会话存档表 在授权范围内的双向记录覆盖、消息类型和来源。满足要求直接复用。否则验证「增量查询企微聊天记录」，满足要求后作为该范围唯一的私聊明细主源。"}, {"title": "2. 联调待确认项", "text": "与云客、运营按下表核对消息来源、授权与映射、通话、企微打开数据和月度好友关系。"}, {"title": "3. 数仓 T+1 加工与对账", "text": "数据组按北京时间业务日清洗聚合，抽样对账后发布 T+1 结果。已入库明细支持按日重算。若选用 「增量查询企微聊天记录」，失败按已保存游标续拉，历史回拉范围及起始游标由云客确认。"}, {"title": "4. 开发展示", "text": "工作台按权限读取已发布结果表，E3SP 卡片、趋势、列表和导出共用同一查询参数与数据版本。"}], "pendingChecks": [{"item": "逐条消息来源", "owner": "云客、数据组", "detail": "用授权样本验证来源字段或任务回执与消息 ID 的稳定映射，逐条区分自动欢迎语、群发任务及员工执行运营下发任务。云客已回复可定开支持，现有接口字段尚未证明。", "impact": "涉及有效私聊或收发先后的企微沟通指标排除自动欢迎语、群发任务。企微触达客户数还需排除员工执行运营任务的发送。"}, {"item": "授权范围、覆盖与映射", "owner": "数据组", "detail": "核对授权账号、日期覆盖、双向事件、消息类型及员工和好友归属。现表未达标时验证 「增量查询企微聊天记录」 同范围的数据，缺映射时按需核对 「查询企业微信内部联系人」 或 「批量拉取客户列表」。", "impact": "决定选用哪个私聊明细主源，以及哪些组织和日期可以出数。"}, {"item": "企微通话覆盖与去重", "owner": "数据组、云客、运营", "detail": "企微通话按运营口径计入。验证主源的通话覆盖、方向和状态。主源缺通话事件时核 「查询企业微信长语音通话」，并验证同一通话跨源去重。", "impact": "落实企微通话计为有效事件的规则，确认是否需要 「查询企业微信长语音通话」。"}, {"item": "工作手机打开企微", "owner": "云客、数据组", "detail": "确认能否取到工作手机当日打开企业微信的事件或员工日标记，并核对应用前后台、日期、设备和员工映射。仅有会话采集或常驻登录状态无法判断当天是否打开。", "impact": "决定「使用企业微信数」能否正式展示。"}, {"item": "月度新增好友关系与跟进", "owner": "数据组、运营", "detail": "核对沿用原报表新增好友口径的好友明细。校验添加日期、来源、继承及分配排除、员工与好友键和月份覆盖。按同一已扎账截止日关联私聊，抽查员工主动发送、亲自回复和未跟进样本。", "impact": "决定当月新增好友月累跟进天数、当月新增好友和企微跟进天数能否使用相同好友范围出数。"}], "contract": "结果输出包含指标编码、统计起止日、组织与员工键、岗位、指标值及数据截止日。同日客户回复率保留每日分子、分母和可计算天数，月度三项保留同一好友范围和截止日。概览、趋势、明细与导出共用查询快照。", "gate": "正式上线前由数据组抽取门店样本对账。已确认无行为的计数记 0。数据缺失或无有效分母的结果显示 —。", "cases": [{"name": "原有互动统计", "inputs": "员工日表 互动统计员工日表。", "expected": "两个员工日分别为 1/1、1/9 回复，旧报表已回复占比为 (100% + 11.1%) ÷ 2 ≈ 55.6%。", "check": "沿用原 SQL 汇总规则核对。"}, {"name": "任务执行明细", "inputs": "员工任务明细 营销任务执行明细。", "expected": "同一任务分派 2 名员工（甲已执行、乙逾期），筛选全部返回 2 行，筛选未执行返回 1 行。", "check": "核对任务生成日期、执行状态及执行时间横线。"}, {"name": "当前开通会话存档", "inputs": "工作台开启名单（必要时核对「查询企业微信内部联系人」）。", "expected": "3 个开启账号归属 2 名员工时，开通员工数计 2 人。", "check": "核对一人多号去重。"}, {"name": "新口径的跟进与同日回复", "inputs": "同一员工与同一好友：1 日员工发有效消息 2 条且客户同日回复；5 日员工发 4 条未获回复；另有欢迎语、群发各 1 条。", "expected": "跟进好友数 1、跟进天数 2、跟进消息条数 6。同日客户回复率为 100% 和 0% 的日均值，即 50%。", "check": "欢迎语与群发均排除；好友跨日去重、天数按员工自然日去重。"}, {"name": "同日客户回复率跨日汇总", "inputs": "1 日 1 组有发送并获回复，2 日 9 组有发送但无回复，3 日已取齐但无有效发送，4 日缺数据。", "expected": "1 日 100%，2 日 0%，3 日和 4 日显示 —。四日范围的回复率为 50%。", "check": "按可计算日期等权平均，验证无发送日和缺数日排除，有发送但零回复的日期按 0% 纳入。"}, {"name": "客户咨询人数、天数和发送条数", "inputs": "1 日，客户甲向员工 A 先发 2 条，员工回复后甲再发 1 条。5 日，甲分别先发 1 条给 A 和 B。客户乙当天仅回复 A 发起的话题 1 条。", "expected": "客户咨询人数 2 人，咨询天数 3 人天，客户发送条数 6 条。加入任何一条相同消息 ID 的重复记录后，条数仍为 6。", "check": "咨询人数和发送条数均取全部有效客户发送。咨询人数跨日和跨员工去重，发送条数按消息 ID 去重。咨询天数继续按客户首发判定后按员工与日期去重。"}, {"name": "月度指标口径与独立导出", "inputs": "同一筛选下，最新月份新增 3 条员工与好友关系，分别有 2 天、1 天和 0 天的有效跟进，另有继承关系。较早月份有可用数据。", "expected": "最新月份的当月新增好友月累跟进天数为 3 天，当月新增好友为 3，企微跟进天数为 1 天。导出最近月份在前，同月份的列名与卡片一致。", "check": "核对员工主动发出和亲自回复都计入、同人同好友同日去重、继承排除、分母为 0 留空及月度 CSV 缺数留空。"}, {"name": "企微触达客户数", "inputs": "同一员工与客户同日有运营任务发送和自主发送各 1 条。", "expected": "仅有任务发送记 0；至少有 1 条确认自主发送记 1。", "check": "待云客落实任务消息来源标识后验收。"}]}, "warehouse": {"columns": ["指标或数据", "取数结论", "现有表及字段", "加工与对账", "云客接口依赖"], "rows": [["原有互动报表、任务执行明细", "直接沿用", "互动统计员工日表、营销任务执行明细", "直接复用原报表查询与 SQL 口径。", "无需新增云客接口。"], ["当前已开通会话存档员工数", "复用工作台名单", "企微工作台员工表（企微成员标识、员工编号、门店编码）+ 会话存档已开通成员查询", "按授权门店关联员工后去重，取最新开通状态。", "按需备选：现表缺映射时用 「查询企业微信内部联系人」 核对。"], ["员工跟进、客户咨询、发送与回复", "按同一授权范围固定选择一个私聊明细主源", "先查 企微工作台会话存档表（msgid、seq、收发方、send_time、roomid）", "先核双向覆盖和来源，按消息 ID 去重后保留方向、员工、客户与自然日。客户发送条数和客户咨询人数同取客户有效发送，咨询天数另按客户首发判定。触达还排除员工执行运营任务的发送。", "现表未达标时验证 「增量查询企微聊天记录」 作为主源。缺通话事件且可核对去重时评估 「查询企业微信长语音通话」。"], ["新增好友数", "统一沿用原互动报表", "互动统计员工日表：员工日新增好友数", "按员工与业务日累加，排除管理员或负责人分配。", "无需新增云客接口。「批量拉取客户列表」 只在缺客户关系映射时按需核对。"], ["当月新增好友月累跟进天数、当月新增好友、企微跟进天数", "待核好友关系是否可追溯到添加日和会话", "原互动报表 员工日新增好友数、对应的新增好友关系明细和选定的企微私聊明细。", "沿用原新增好友口径并排除继承关系。自添加日至已扎账截止日，统计该员工和该好友的有效私聊自然日。三项共用同一范围及截止日，CSV 复用按月结果。", "缺员工或外部联系人映射时按现有明细接口清单核查，待样本验证。"], ["使用企业微信数", "等待云客确认可用事件或员工日标记", "现有会话存档记录只能证明已采集到通讯事件。", "按工作手机打开企业微信的日期归属员工，同一员工同日去重。", "当前已核对的接口尚未证明能够取到打开事件。"]], "note": "原有报表继续使用现有数仓。新增跟进和咨询先核现有私聊存档，按授权范围选定一个明细主源。月度新增好友关联和工作手机企微打开数据先按联调清单核对。", "reviewByRow": {}}, "reviewIssues": {}}
 ;
 (function () {
   'use strict';
@@ -4807,6 +4839,7 @@ body[data-reference="true"] .wb-surface-actions { visibility: hidden; }
   };
   const overviewNotes = {
     adds: 'interaction-adds',
+    taskRate: 'interaction-task-rate',
     circleRate: 'interaction-circle-rate',
     massRate: 'interaction-mass-rate',
     reply: 'rate',
@@ -4825,13 +4858,12 @@ body[data-reference="true"] .wb-surface-actions { visibility: hidden; }
     return date.toISOString().slice(0, 10);
   }
 
-  const sampleDayCount = 62;
-  const sampleFirstDay = addDays(dateLimit, 1 - sampleDayCount);
   const unavailableDemoMetrics = new Set(['inherits', 'reply']);
   let interactionDemo;
   function demoForInteraction() {
     if (interactionDemo) return interactionDemo;
-    const { stores, employees } = window.OpsData;
+    const { stores, employees, monthlyReportStart, getReportAddedFriends } = window.OpsData;
+    const sampleDayCount = (Date.parse(dateLimit) - Date.parse(monthlyReportStart)) / 86400000 + 1;
     const demoLocations = {
       东区一部: ['江宁省', '临岚市', '远洋汽车'],
       东区二部: ['临江省', '柏舟市', '恒川汽车'],
@@ -4854,6 +4886,11 @@ body[data-reference="true"] .wb-surface-actions { visibility: hidden; }
     const roster = employees.map(worker => ({
       ...byId.get(worker.storeId), employee: worker.id, name: worker.name, position: worker.position,
     }));
+    const addedByDay = new Map();
+    for (const { employeeId, date } of getReportAddedFriends()) {
+      const key = employeeId + ':' + date;
+      addedByDay.set(key, (addedByDay.get(key) ?? 0) + 1);
+    }
     const daily = Array.from({ length: sampleDayCount }, (_, dayIndex) => {
       const date = addDays(dateLimit, -dayIndex);
       return roster.map((worker, index) => {
@@ -4862,7 +4899,7 @@ body[data-reference="true"] .wb-surface-actions { visibility: hidden; }
         const massPlan = 1 + seed % 2;
         const inquiries = 2 + seed % 13;
         const replied = Math.max(0, inquiries - (seed % 5));
-        return { ...worker, date, invites: 4 + seed, adds: 3 + Math.floor(seed * .73), losses: seed % 4,
+        return { ...worker, date, invites: 4 + seed, adds: addedByDay.get(worker.employee + ':' + date) ?? 0, losses: seed % 4,
           circlePlan, circleDone: circlePlan - seed % 3,
           massPlan, massDone: massPlan - (seed % 3 === 2 ? 1 : 0),
           chats: 8 + seed, messages: 22 + seed * (3 + index % 2),
@@ -4918,15 +4955,20 @@ body[data-reference="true"] .wb-surface-actions { visibility: hidden; }
     };
   }
 
-  function filtered(rows, query, managerCode = '') {
-    return rows.filter(row =>
-      row.date >= query.from && row.date <= query.to && (!managerCode || row.code === managerCode) &&
-      (!query.region?.length || query.region.includes(row.region)) &&
+  function matchesOrganization(row, query) {
+    return (!query.region?.length || query.region.includes(row.region)) &&
       (!query.area?.length || query.area.includes(row.area)) &&
       (!query.store?.length || query.store.includes('all') || query.store.includes(row.code)) &&
       (!query.code?.length || query.code.includes('all') || query.code.includes(row.code)) &&
+      (!query.status || row.status === query.status);
+  }
+
+  function filtered(rows, query, managerCode = '') {
+    return rows.filter(row =>
+      row.date >= query.from && row.date <= query.to && (!managerCode || row.code === managerCode) &&
+      matchesOrganization(row, query) &&
       (!query.position?.length || query.position.includes(row.position)) &&
-      (!query.status || row.status === query.status) && (!query.name || row.name.includes(query.name)) &&
+      (!query.name || row.name.includes(query.name)) &&
       (!query.taskType || row.taskType === query.taskType) && (!query.execStatus || row.execStatus === query.execStatus));
   }
 
@@ -4959,7 +5001,7 @@ body[data-reference="true"] .wb-surface-actions { visibility: hidden; }
     return rows;
   }
 
-  function columnsFor(route, level) {
+  function columnsFor(route, level, showWorkphone) {
     const stores = ['store', 'code', 'region', 'area', 'province', 'city', 'group', 'channel', 'status'];
     const employee = ['name', 'employee', 'position'];
     if (route === 'interaction') {
@@ -4969,7 +5011,7 @@ body[data-reference="true"] .wb-surface-actions { visibility: hidden; }
       const operations = window.ReportOperations;
       const operationMetrics = isEmployee ? operations?.employeeColumns : operations?.columns;
       return [...org.map(key => basicCols[key]), ...metricColumns.map(key => [key, metricLabel(key)]),
-        ...(operationMetrics || [])];
+        ...(showWorkphone ? operationMetrics || [] : [])];
     }
     const org = { region: ['region', 'area', 'code', 'store', 'status'], area: ['area', 'code', 'store', 'status'],
       store: ['code', 'store', 'status'], employee: [] }[level];
@@ -4994,8 +5036,10 @@ body[data-reference="true"] .wb-surface-actions { visibility: hidden; }
     if (!Number.isFinite(current) || !Number.isFinite(previous)) return '';
     const change = current - previous;
     const magnitude = decimal.format(Math.abs(change));
-    const difference = magnitude === '0' ? '持平' : (change > 0 ? '↑ ' : '↓ ') + magnitude + ' ' + unit;
-    return '<small class="rv-period-delta">环比 ' + difference + '</small>';
+    const direction = magnitude === '0' ? 'flat' : change > 0 ? 'rise' : 'fall';
+    const suffix = unit && unit !== '%' ? ' ' + unit : unit;
+    const difference = direction === 'flat' ? '持平' : (direction === 'rise' ? '↑ ' : '↓ ') + magnitude + suffix;
+    return '<small class="rv-period-delta" data-delta="' + direction + '">环比 <span>' + difference + '</span></small>';
   }
 
   const roleByReport = { interaction: 'hq', execution: 'hq' };
@@ -5005,6 +5049,7 @@ body[data-reference="true"] .wb-surface-actions { visibility: hidden; }
     const escape = context.escape;
     const interaction = route === 'interaction';
     const demo = interaction ? demoForInteraction() : null;
+    const unopenedStores = confirmedUnopenedStores();
     const organizationShops = demo?.shops || outlets;
     const managerShop = organizationShops[0];
     const sortOrder = new Intl.Collator('zh-CN', { numeric: true });
@@ -5035,12 +5080,24 @@ body[data-reference="true"] .wb-surface-actions { visibility: hidden; }
     let appliedTab;
     let matched;
     let operations;
+    let monthlyResults = [];
+    let showWorkphone = true;
     let overview;
     let sort = null;
     let drill = null;
     const hiddenColumns = { store: new Set(), worker: new Set() };
     const renderBadge = () => '<span class="rv-new">新增</span>';
     const isFixed = (key, ordinal) => ordinal === 0 || ['code', 'store', 'employee'].includes(key);
+
+    function confirmedUnopenedStores() {
+      const unopened = new Set();
+      if (!demo) return unopened;
+      for (const store of window.OpsData.stores) {
+        const staff = window.OpsData.employees.filter(employee => employee.storeId === store.id);
+        if (staff.length > 0 && staff.every(employee => employee.activated === false)) unopened.add(store.id);
+      }
+      return unopened;
+    }
 
     const option = (value, label = value) => [value, label];
     const dateField = (q, name, label) => '<input aria-label="' + label + '" type="date" name="' + name +
@@ -5102,7 +5159,7 @@ body[data-reference="true"] .wb-surface-actions { visibility: hidden; }
       const current = matched.length ? total(matched) : {};
       const days = safeDays(query.from, query.to);
       const previous = { ...query, from: addDays(query.from, -days), to: addDays(query.from, -1) };
-      const previousRows = previous.from < sampleFirstDay ? [] : matchingRows(demo.daily, previous);
+      const previousRows = previous.from < window.OpsData.monthlyReportStart ? [] : matchingRows(demo.daily, previous);
       const previousEmployees = new Set(employeeIdsFor(previousRows));
       const employeesMatch = employeeIds.length > 0 && employeeIds.length === previousEmployees.size &&
         employeeIds.every(id => previousEmployees.has(id));
@@ -5114,8 +5171,8 @@ body[data-reference="true"] .wb-surface-actions { visibility: hidden; }
     function overviewPanel() {
       const { current, prior, priorOperations, previous } = overview;
       const cards = [
-        ['adds', '个'], ['circleRate', '个百分点'], ['massRate', '个百分点'],
-        ['reply', '个百分点'], ['replyTime', '分钟'],
+        ['adds', ''], ['taskRate', '%'], ['circleRate', '%'], ['massRate', '%'],
+        ['reply', '%'], ['replyTime', 'min'],
       ].map(([key, unit]) => [key, metricLabel(key), unit]);
       const dateLabel = (from, to) => from === to ? from : from + ' 至 ' + to;
       const legacyChanges = cards.map(([key, , unit]) => overviewDelta(current[key], prior[key], unit));
@@ -5124,19 +5181,59 @@ body[data-reference="true"] .wb-surface-actions { visibility: hidden; }
           window.ReportHelp.button(label, metricHelp(key), escape, 'rv-help') + '</p><strong>' +
           valueText(current, key, route) + '</strong>' + legacyChanges[index] + '</article>';
       }).join('');
-      const followupCards = operations ? window.ReportOperations.cards(operations, priorOperations, overviewDelta, escape) : '';
-      const trend = operations ? window.ReportOperations.trends(operations, escape) : '';
-      const hasComparison = legacyChanges.some(Boolean) || Boolean(priorOperations);
+      const workphone = showWorkphone && operations ? workphonePanel(priorOperations) : '';
+      const trend = operations ? window.ReportOperations.trends(operations, showWorkphone, escape) : '';
+      const hasComparison = legacyChanges.some(Boolean) || Boolean(showWorkphone && priorOperations);
       const comparison = hasComparison ? ' · 可比指标的上期 ' +
         escape(dateLabel(previous.from, previous.to)) + ' ' +
         window.ReportHelp.button('环比', window.AdminMetricGuide.formula('legacy-period-change'), escape, 'rv-help') : '';
       const unavailable = operations?.hasFollowupData && !priorOperations
         ? (hasComparison ? ' · 新增指标暂无可比上期' : ' · 暂无可比上期') : '';
+      const binding = '<div class="rv-overview-actions"><button type="button" class="rv-row-link" data-report-binding' +
+        specAnchor('interaction-binding') + '>绑定率 ↗</button></div>' +
+        '<dialog class="rv-binding-dialog" aria-labelledby="rv-binding-title"><h3 id="rv-binding-title">查看绑定率</h3>' +
+        '<p>绑定率在 E3SP 原漏斗报表查看。互动统计表扎账至昨日，漏斗报表约每两小时更新一次，含当天数据。进入后请在漏斗报表选择查询日期。</p>' +
+        '<p class="rv-overview-note">原漏斗报表的菜单路径与访问权限待确认。</p>' +
+        '<form method="dialog"><button type="submit" class="rv-primary">知道了</button></form></dialog>';
       return '<section class="rv-card" data-report-card="overview"><div class="rv-card-head"><h2' +
-        specAnchor('summary') + '>数据概览</h2> <a href="?state=interaction#metrics">指标口径</a></div>' +
+        specAnchor('summary') + '>数据概览</h2>' + binding + '</div>' +
         '<p class="rv-overview-period">统计日期 ' + escape(dateLabel(query.from, query.to)) + comparison + unavailable +
-        '</p><div class="rv-stats">' + overviewCards + followupCards + '</div>' + (operations ?
+        '</p><section class="rv-overview-group" aria-labelledby="rv-basic-overview"><h3 id="rv-basic-overview">企微基础统计</h3>' +
+        '<div class="rv-stats">' + overviewCards + '</div></section>' + workphone + (operations ?
           '<div class="rv-integrated-operations">' + trend + '</div>' : '') + '</section>';
+    }
+
+    function workphonePanel(priorOperations) {
+      const { coreMetrics, cards } = window.ReportOperations;
+      const noData = operations.hasFollowupData ? '' : '<p class="rv-overview-note" role="status">所选日期无数据</p>';
+      return '<section class="rv-overview-group rv-overview-workphone" aria-labelledby="rv-workphone-overview">' +
+        '<h3 id="rv-workphone-overview"' + specAnchor('ops-followup-overview') + '>工作手机数据</h3>' +
+        '<p class="rv-overview-note">统计已纳入工作手机会话存档的数据。</p>' + noData +
+        '<div class="rv-stats">' + cards(operations.summarize(), coreMetrics, priorOperations, overviewDelta, escape) + '</div></section>';
+    }
+
+    function getMonthlyResults() {
+      const rows = matchingRows(demo.daily, { ...query, from: window.OpsData.monthlyReportStart, to: dateLimit });
+      const months = new Map();
+      for (const row of rows) {
+        const month = row.date.slice(0, 7);
+        if (!months.has(month)) months.set(month, []);
+        months.get(month).push(row);
+      }
+      return [...months.entries()].sort(([left], [right]) => right.localeCompare(left)).map(([month, monthRows]) =>
+        window.ReportOperations.monthly({ start: month + '-01', end: monthRows[0].date,
+          employeeIds: employeeIdsFor(monthRows), newFriends: sum(monthRows, 'adds') }));
+    }
+
+    function monthlyPanel() {
+      const { monthlyMetrics, cards } = window.ReportOperations;
+      const { start, end, values } = monthlyResults[0] || { start: dateLimit.slice(0, 7) + '-01', end: dateLimit, values: {} };
+      return '<section class="rv-card rv-monthly" data-report-card="monthly">' +
+        '<div class="rv-card-head"><h2' + specAnchor('interaction-monthly') + '>当月数据概览</h2>' +
+        '<button type="button" data-report-monthly-export aria-label="导出月度数据"' + (monthlyResults.length ? '' : ' disabled') + '>导出</button></div>' +
+        '<p class="rv-overview-period">' + escape(start + ' 至 ' + end) + ' · 本模块固定展示查询当月累计数据。</p>' +
+        '<div class="rv-stats">' + cards(values, monthlyMetrics, null, overviewDelta, escape) + '</div>' +
+        '<p class="rv-monthly-export-status" role="status"></p></section>';
     }
 
     function filtersPanel() {
@@ -5185,6 +5282,9 @@ body[data-reference="true"] .wb-surface-actions { visibility: hidden; }
         matched = matchingRows(interaction ? demo.daily : execution, query);
         if (interaction) {
           const employeeIds = employeeIdsFor(matched);
+          const shops = authorizedShops().filter(shop => matchesOrganization(shop, query));
+          showWorkphone = !shops.length || shops.some(shop => !unopenedStores.has(shop.opsStoreId));
+          monthlyResults = getMonthlyResults();
           const dailyAdds = new Map();
           for (const { date, adds } of matched) {
             if (Number.isFinite(adds)) dailyAdds.set(date, (dailyAdds.get(date) ?? 0) + adds);
@@ -5199,7 +5299,8 @@ body[data-reference="true"] .wb-surface-actions { visibility: hidden; }
       return cachedData;
     }
 
-    const visibleColumns = level => columnsFor(route, level).filter(([key], ordinal) =>
+    const reportColumns = level => columnsFor(route, level, showWorkphone);
+    const visibleColumns = level => reportColumns(level).filter(([key], ordinal) =>
       !interaction || isFixed(key, ordinal) || !hiddenColumns[tab].has(key));
     function orderedRows(rows, level) {
       if (!interaction || (!sort && level !== 'stores')) return rows;
@@ -5261,7 +5362,7 @@ body[data-reference="true"] .wb-surface-actions { visibility: hidden; }
         (number === page ? ' aria-current="page"' : '') + '>' + number + '</button>').join('');
       const tableInfo = interaction ? '' : '<div class="rv-table-info"><span data-report-level="' + level + '"' +
         specAnchor('task-table') + '>任务执行明细</span><span>样例日期上限 ' + dateLimit +
-        ' · <a href="?state=execution#metrics">指标口径</a></span></div>';
+        '</span></div>';
       return tableInfo +
         '<div class="rv-table-scroll" tabindex="0" aria-label="可横向滚动的报表"><table data-report-table' +
         (interaction ? ' data-report-level="' + level + '"' : '') + '><thead><tr>' +
@@ -5278,7 +5379,7 @@ body[data-reference="true"] .wb-surface-actions { visibility: hidden; }
     }
 
     function fieldControls(level) {
-      const all = columnsFor(route, level);
+      const all = reportColumns(level);
       const visible = visibleColumns(level).length;
       const labels = all.map(([key, label], ordinal) => {
         const fixed = isFixed(key, ordinal);
@@ -5292,7 +5393,7 @@ body[data-reference="true"] .wb-surface-actions { visibility: hidden; }
       return '<div class="rv-table-tools">' +
         (drill ? '<div class="rv-table-context"><button type="button" class="rv-row-link" data-report-back>← 返回专营店报表</button>' +
           (selectedShop ? '<span>' + escape(selectedShop.store) + '</span>' : '') + '</div>' : '') +
-        '<div class="rv-table-tools-end"><a class="rv-table-guide" href="?state=interaction#metrics">指标口径</a>' +
+        '<div class="rv-table-tools-end">' +
         '<details class="rv-columns" data-report-columns>' +
         '<summary' + specAnchor('interaction-fields') + '>自定义字段 <span data-report-column-count>' + visible + ' / ' + all.length +
         '</span> ' + renderBadge() + '</summary><div class="rv-column-menu"><header><b>显示字段</b>' +
@@ -5336,7 +5437,7 @@ body[data-reference="true"] .wb-surface-actions { visibility: hidden; }
         '<select id="rv-filter-scope" data-report-scope>' + roleOptions.map(([value, label]) =>
           '<option value="' + value + '"' + (scope === value ? ' selected' : '') + '>' + escape(label) + '</option>').join('') +
         '</select></div></header>' +
-        '<div class="rv-report-main">' + queryPanel + (interaction ? overviewPanel() : '') + table + '</div></div>';
+        '<div class="rv-report-main">' + queryPanel + (interaction ? monthlyPanel() + overviewPanel() : '') + table + '</div></div>';
       const filterFields = target.querySelector('.rv-filter-fields');
       if (filterFields) filterFields.scrollLeft = filtersLeft;
       if (!reopen) return;
@@ -5357,7 +5458,7 @@ body[data-reference="true"] .wb-surface-actions { visibility: hidden; }
       container.innerHTML = tablePanel(result);
       container.querySelector('.rv-table-scroll').scrollLeft = scrollLeft;
       const count = target.querySelector('[data-report-column-count]');
-      if (count) count.textContent = visibleColumns(result.level).length + ' / ' + columnsFor(route, result.level).length;
+      if (count) count.textContent = visibleColumns(result.level).length + ' / ' + reportColumns(result.level).length;
     }
 
     function readForm(form) {
@@ -5386,6 +5487,16 @@ body[data-reference="true"] .wb-surface-actions { visibility: hidden; }
       const values = rows.map(row => columns.map(([key], index) => exportValue(row, key, index)));
       downloadCsv(title + '（演示）.csv', headers, values);
       notice.textContent = '已导出当前查询范围的 ' + rows.filter(row => !row.summary).length + ' 条演示记录。';
+    }
+
+    function exportMonthly() {
+      const { monthlyMetrics, format } = window.ReportOperations;
+      const keys = monthlyMetrics.map(([key]) => key);
+      const headers = ['月份', ...keys.map(metricLabel)];
+      const rows = monthlyResults.map(({ start, values }) => [start.slice(0, 7), ...keys.map(key =>
+        values[key] == null ? '' : format(values, key).replaceAll(',', ''))]);
+      downloadCsv('当月数据概览与历史月份（演示）.csv', headers, rows);
+      target.querySelector('.rv-monthly-export-status').textContent = '已导出 ' + rows.length + ' 个月的数据。';
     }
 
     function backToStores() {
@@ -5528,7 +5639,11 @@ body[data-reference="true"] .wb-surface-actions { visibility: hidden; }
       const button = event.target.closest('button');
       if (!button?.closest('.report-view')) return;
       const command = button.dataset;
-      if (command.reportTab) {
+      if ('reportMonthlyExport' in command) {
+        exportMonthly();
+      } else if ('reportBinding' in command) {
+        target.querySelector('.rv-binding-dialog').showModal();
+      } else if (command.reportTab) {
         if (command.reportTab === tab) return;
         if (drill && command.reportTab === 'store') {
           backToStores();
@@ -5615,6 +5730,7 @@ body[data-reference="true"] .wb-surface-actions { visibility: hidden; }
   const syncCutoff = '2026-11-27 10:30:00';
   const dayMillis = 86400000;
   const reportDateBounds = Object.freeze({ start: '2026-11-01', end: initialCutoff.slice(0, 10) });
+  const monthlyReportStart = '2026-09-01';
 
   const periods = [
     { id: 'current', label: '11月20日–11月26日', start: '2026-11-20', end: '2026-11-26' },
@@ -5914,7 +6030,7 @@ body[data-reference="true"] .wb-surface-actions { visibility: hidden; }
     const dueContacts = customersByEmployee.get(employee.id);
     const employeeNumber = Number(employee.id.slice(1));
     const lowReply = employee.storeId === 'd03' || employee.profile === 'low-reply';
-    for (const date of datesBetween(reportDateBounds.start, reportDateBounds.end)) {
+    for (const date of datesBetween(monthlyReportStart, reportDateBounds.end)) {
       const day = Number(date.slice(-2));
       if ((employee.id === 'e04' || employee.intermittentCoverage) && day % 3 !== 0) continue;
       accountDays.push({ date, employeeId: employee.id });
@@ -5939,25 +6055,38 @@ body[data-reference="true"] .wb-surface-actions { visibility: hidden; }
     }
   }
 
-  // 运营口径演示使用带类型、方向、来源和顺序的合成事件。真实 「增量查询企微聊天记录」 尚未提供这些来源标记。
+  // 月度样例使用有添加日期的员工与好友关系，供会话明细对账演示。
+  const activatedEmployees = new Set(employees.filter(employee => employee.activated).map(employee => employee.id));
+  const reportFriendships = new Map(customers.map((contact, index) => {
+    const month = index % 9 === 0 ? '09' : index % 4 === 0 ? '10' : '11';
+    const day = String(1 + (index * 7) % 23).padStart(2, '0');
+    return [contact.id, { employeeId: contact.employeeId, customerId: contact.id, date: '2026-' + month + '-' + day }];
+  }));
+
+  // 运营口径演示使用带消息标识、类型、方向、来源和顺序的合成事件。
   const reportMessageTypes = ['text', 'picture', 'link', 'voice', 'wecom-call'];
-  const followupConversations = messagesByContactDay.map(conversation => {
-    const seed = Number(conversation.date.slice(-2)) + Number(conversation.employeeId.slice(1));
-    const events = [];
-    const add = (direction, source, type = 'text') => events.push({ direction, source, type });
-    if (seed % 5 === 0) add('out', 'welcome');
-    if (seed % 4 === 0) add('out', 'mass-task');
-    if (conversation.customerStarted) {
-      for (let count = 0; count < 1 + seed % 3; count += 1) add('in', 'customer');
-    }
-    if (conversation.staffSent) {
-      for (let count = 0; count < 1 + seed % 4; count += 1) {
-        add('out', 'employee', reportMessageTypes[(seed + count) % reportMessageTypes.length]);
+  const followupConversations = messagesByContactDay
+    .filter(row => row.date >= reportFriendships.get(row.customerId).date)
+    .map(conversation => {
+      const seed = Number(conversation.date.slice(-2)) + Number(conversation.employeeId.slice(1));
+      const events = [];
+      const eventPrefix = [conversation.employeeId, conversation.customerId, conversation.date].join(':');
+      const add = (direction, source, type = 'text') => events.push({
+        id: eventPrefix + ':' + events.length, direction, source, type,
+      });
+      if (seed % 5 === 0) add('out', 'welcome');
+      if (seed % 4 === 0) add('out', 'mass-task');
+      if (conversation.customerStarted) {
+        for (let count = 0; count < 1 + seed % 3; count += 1) add('in', 'customer');
       }
-    }
-    if (conversation.customerReplied) add('in', 'customer', 'voice');
-    return { ...conversation, events };
-  });
+      if (conversation.staffSent) {
+        for (let count = 0; count < 1 + seed % 4; count += 1) {
+          add('out', 'employee', reportMessageTypes[(seed + count) % reportMessageTypes.length]);
+        }
+      }
+      if (conversation.customerReplied) add('in', 'customer', 'voice');
+      return { ...conversation, events };
+    });
 
   function getFollowupFacts({ start, end, employeeIds }) {
     const people = new Set(employeeIds);
@@ -5968,6 +6097,8 @@ body[data-reference="true"] .wb-surface-actions { visibility: hidden; }
     return {
       coveredDays: accountDays.filter(matches),
       conversations: followupConversations.filter(matches),
+      addedFriends: [...reportFriendships.values()].filter(row => matches(row) &&
+        activatedEmployees.has(row.employeeId)),
     };
   }
 
@@ -6117,8 +6248,9 @@ body[data-reference="true"] .wb-surface-actions { visibility: hidden; }
   }
 
   window.OpsData = {
-    stores, employees, staff: employees, customers, contacts: customers, tasks, periods, state, reportDateBounds,
+    stores, employees, staff: employees, customers, contacts: customers, tasks, periods, state, reportDateBounds, monthlyReportStart,
     taskKinds, taskStates, getStats, getDiagnosisOverview, getFollowupFacts, getTasks, recordFollowup, sync, subscribe,
+    getReportAddedFriends: () => [...reportFriendships.values()],
     getStore: id => stores.find(store => store.id === id),
     getEmployee: id => employees.find(employee => employee.id === id),
     getCustomer: id => customers.find(contact => contact.id === id),
@@ -6561,10 +6693,10 @@ window.OpsDiagrams = {"flow-current":"<svg id=\"flow-current\" width=\"699.32812
   'use strict';
 
   const guide = window.AdminMetricGuide;
-  const followupIds = [
-    'ops-follow-friends', 'ops-follow-days', 'ops-follow-messages',
-    'ops-follow-inquiry-days', 'ops-follow-inquiry-messages', 'ops-follow-reply-rate',
-  ];
+  const coreMetrics = [['ops-active', '人'], ['ops-follow-friends', '对'],
+    ['ops-follow-inquiry-customers', '人'], ['ops-follow-reply-rate', ''], ['ops-workphone-wecom-opened-employees', '人']];
+  const monthlyMetrics = [['ops-monthly-added-friend-follow-days', '天'], ['ops-monthly-added-friends', '个'],
+    ['ops-monthly-added-friend-average-follow-days', '天']];
   const supplemental = {
     'ops-active': 'diag-active',
     'ops-contacted': 'diag-contacted',
@@ -6573,7 +6705,6 @@ window.OpsDiagrams = {"flow-current":"<svg id=\"flow-current\" width=\"699.32812
     'ops-archive-state': 'diag-employee-archive-state',
   };
   const id = key => key === 'adds' ? 'legacy-adds' : supplemental[key] || key;
-  const isSampleOnly = key => followupIds.includes(key);
   const labels = key => guide.name(id(key));
   const formula = key => guide.formula(id(key));
   const columnOrder = [
@@ -6581,7 +6712,7 @@ window.OpsDiagrams = {"flow-current":"<svg id=\"flow-current\" width=\"699.32812
     'ops-active', 'ops-follow-friends', 'ops-follow-days',
     'ops-follow-messages', 'ops-replied-customers', 'ops-follow-reply-rate',
     // 2. 客户主动咨询 → 员工回复（先量后率）
-    'ops-follow-inquiry-days', 'ops-follow-inquiry-messages',
+    'ops-follow-inquiry-customers', 'ops-follow-inquiry-messages', 'ops-follow-inquiry-days',
     // 3. 基础开通状态
     'ops-archive-active',
   ];
@@ -6592,6 +6723,7 @@ window.OpsDiagrams = {"flow-current":"<svg id=\"flow-current\" width=\"699.32812
   ].map(key => [key, labels(key)]);
   const percentKeys = new Set(['ops-follow-reply-rate']);
   const numberText = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 1 });
+  const monthlyAverageText = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2 });
   const percentText = new Intl.NumberFormat('zh-CN', { style: 'percent', maximumFractionDigits: 1 });
   const finite = value => typeof value === 'number' && Number.isFinite(value);
   const dayMs = 86400000;
@@ -6601,6 +6733,7 @@ window.OpsDiagrams = {"flow-current":"<svg id=\"flow-current\" width=\"699.32812
     const value = row[key];
     if (key === 'ops-archive-state') return value === true ? '已开通' : value === false ? '未开通' : '—';
     if (!finite(value)) return '—';
+    if (key === 'ops-monthly-added-friend-average-follow-days') return monthlyAverageText.format(value);
     return percentKeys.has(key) ? percentText.format(value) : numberText.format(value);
   }
 
@@ -6615,7 +6748,7 @@ window.OpsDiagrams = {"flow-current":"<svg id=\"flow-current\" width=\"699.32812
       staffSent, customerStarted,
       customerReplied: staffSent && events.slice(firstSend + 1).some(event => event.direction === 'in'),
       sent: events.filter(event => event.direction === 'out').length,
-      inquiry: customerStarted ? (staffSent ? firstSend : events.length) : 0,
+      received: events.filter(event => event.direction === 'in' && event.id).map(event => event.id),
     };
   }
 
@@ -6633,6 +6766,10 @@ window.OpsDiagrams = {"flow-current":"<svg id=\"flow-current\" width=\"699.32812
     const outbound = conversations.filter(entry => entry.staffSent);
     const replied = outbound.filter(entry => entry.customerReplied);
     const initiated = conversations.filter(entry => entry.customerStarted);
+    const incoming = conversations.filter(entry => entry.received.length > 0);
+    const coveredDates = new Set(covered.map(row => row.date));
+    const outboundByDate = groupBy(outbound.filter(row => coveredDates.has(row.date)), 'date');
+    const dailyReplyRates = [...outboundByDate.values()].map(rows => rows.filter(row => row.customerReplied).length / rows.length);
     const unique = (rows, ...fields) => new Set(rows.map(row => fields.map(field => row[field]).join('|'))).size;
     const add = (rows, key) => rows.reduce((total, row) => total + row[key], 0);
     const observed = value => covered.length ? value : null;
@@ -6641,17 +6778,42 @@ window.OpsDiagrams = {"flow-current":"<svg id=\"flow-current\" width=\"699.32812
       'ops-follow-days': observed(unique(outbound, 'employeeId', 'date')),
       'ops-follow-messages': observed(add(outbound, 'sent')),
       'ops-follow-inquiry-days': observed(unique(initiated, 'employeeId', 'date')),
-      'ops-follow-inquiry-messages': observed(add(initiated, 'inquiry')),
-      'ops-follow-reply-rate': outbound.length ? replied.length / outbound.length : null,
+      'ops-follow-inquiry-messages': observed(new Set(incoming.flatMap(row => row.received)).size),
+      'ops-follow-inquiry-customers': observed(unique(incoming, 'customerId')),
+      'ops-follow-reply-rate': dailyReplyRates.length
+        ? dailyReplyRates.reduce((sum, value) => sum + value, 0) / dailyReplyRates.length : null,
       'ops-active': observed(unique(outbound, 'employeeId')),
       'ops-contacted': null,
       'ops-replied-customers': observed(unique(replied, 'customerId')),
       'ops-archive-active': workers.length && workers.every(worker => typeof worker.activated === 'boolean')
         ? workers.filter(worker => worker.activated).length : null,
       'ops-archive-state': workers.length === 1 ? workers[0].activated : null,
-      replyNumerator: replied.length,
-      replyDenominator: outbound.length,
     };
+  }
+
+  function monthly({ start, end, employeeIds, newFriends }) {
+    const { addedFriends, coveredDays, conversations } = window.OpsData.getFollowupFacts({ start, end, employeeIds });
+    const relation = row => JSON.stringify([row.employeeId, row.customerId]);
+    const addedAt = new Map(addedFriends.map(row => [relation(row), row.date]));
+    const coveredByEmployee = groupBy(coveredDays, 'employeeId');
+    const complete = coveredDays.length > 0 && addedFriends.every(row => {
+      const expectedDays = 1 + (Date.parse(end) - Date.parse(row.date)) / dayMs;
+      const days = new Set((coveredByEmployee.get(row.employeeId) || []).filter(day => day.date >= row.date).map(day => day.date));
+      return days.size === expectedDays;
+    });
+    const followDays = new Set();
+    for (const row of conversations) {
+      const addedDate = addedAt.get(relation(row));
+      if (addedDate && row.date >= addedDate && conversationSummary(row).staffSent) {
+        followDays.add(JSON.stringify([row.employeeId, row.customerId, row.date]));
+      }
+    }
+    const values = {
+      'ops-monthly-added-friends': newFriends,
+      'ops-monthly-added-friend-follow-days': complete ? followDays.size : null,
+      'ops-monthly-added-friend-average-follow-days': complete && newFriends > 0 ? followDays.size / newFriends : null,
+    };
+    return { start, end, values };
   }
 
   function query({ start, end, employeeIds, dailyAdds }) {
@@ -6702,6 +6864,7 @@ window.OpsDiagrams = {"flow-current":"<svg id=\"flow-current\" width=\"699.32812
   const dailyChartUnits = {
     'ops-active': '人',
     'ops-follow-messages': '条',
+    'ops-follow-inquiry-customers': '人',
     'ops-follow-inquiry-messages': '条',
     adds: '个',
   };
@@ -6821,15 +6984,14 @@ window.OpsDiagrams = {"flow-current":"<svg id=\"flow-current\" width=\"699.32812
   });
 
   const trendGroups = [
-    [labels('ops-active') + '（人）', ['ops-active']],
-    [labels('ops-follow-reply-rate'), ['ops-follow-reply-rate']],
-    ['跟进与咨询消息（条）', ['ops-follow-messages', 'ops-follow-inquiry-messages']],
     [labels('adds') + '（个）', ['adds']],
+    [labels('ops-active') + '（人）', ['ops-active']],
+    [labels('ops-follow-inquiry-customers') + '（人）', ['ops-follow-inquiry-customers']],
+    [labels('ops-follow-reply-rate'), ['ops-follow-reply-rate']],
   ];
 
-  function dailyDetails(daily, escape) {
+  function dailyDetails(daily, keys, escape) {
     if (!daily.length) return '';
-    const keys = [...trendGroups.flatMap(([, columns]) => columns)];
     const headings = keys.map(key => '<th scope="col" data-ops-day-column="' + escape(labels(key)) + '">' +
       escape(labels(key)) + ' ' +
       window.ReportHelp.button(labels(key), '按自然日分别计算。\n' + formula(key), escape, 'ops-help') + '</th>').join('');
@@ -6879,38 +7041,45 @@ window.OpsDiagrams = {"flow-current":"<svg id=\"flow-current\" width=\"699.32812
     detail.querySelector('[data-ops-day-move="1"]').disabled = page === pages - 1;
   });
 
-  function cards(result, previous, overviewDelta, escape) {
-    const totals = result.summarize();
-    const units = ['对', '人天', '条', '人天', '条', ''];
-    return followupIds.map((key, index) => {
+  function cards(totals, metrics, previous, overviewDelta, escape) {
+    return metrics.map(([key, unit]) => {
       const name = labels(key);
       const value = format(totals, key);
       const scale = percentKeys.has(key) ? 100 : 1;
       const prior = previous?.[key];
       const change = finite(totals[key]) && finite(prior)
-        ? overviewDelta(totals[key] * scale, prior * scale, units[index] || '个百分点') : '';
-      const anchor = index === 0 ? ' data-spec-anchor="ops-followup-overview"' : '';
+        ? overviewDelta(totals[key] * scale, prior * scale, scale === 100 ? '%' : '') : '';
+      const messageKey = 'ops-follow-inquiry-messages';
+      const received = format(totals, messageKey);
+      const related = key === 'ops-follow-inquiry-customers' ? '<small data-ops-customer-messages>' +
+        escape(labels(messageKey) + ' ' + received + (received === '—' ? '' : ' 条')) + ' ' +
+        window.ReportHelp.button(labels(messageKey), formula(messageKey), escape, 'ops-help') + '</small>' : '';
+      const dependency = key === 'ops-workphone-wecom-opened-employees' ?
+        '<small data-report-wecom-opened>依赖云客提供企微打开记录，待确认</small>' : '';
+      const anchor = key === 'ops-workphone-wecom-opened-employees' ? ' data-spec-anchor="interaction-workphone-wecom-opened"' : '';
       return '<article data-ops-metric="' + key + '"><p' + anchor + '>' + escape(name) + ' ' +
         window.ReportHelp.button(name, formula(key), escape, 'ops-help') +
-        ' <span class="rv-new">新增</span></p><strong>' +
-        escape(value + (value !== '—' && units[index] ? ' ' + units[index] : '')) + '</strong>' + change + '</article>';
+        '</p><strong>' + escape(value + (value !== '—' && unit ? ' ' + unit : '')) + '</strong>' + related + dependency + change + '</article>';
     }).join('');
   }
 
-  function trends(result, escape) {
+  function trends(result, showWorkphone, escape) {
     const [firstDay, lastDay] = result.range;
     const coveredRange = firstDay === lastDay ? firstDay : firstDay + ' 至 ' + lastDay;
-    const range = !firstDay
+    const range = !showWorkphone ? '' : !firstDay
       ? (result.daily.length ? '所选范围暂无企微私聊样例' : '所选范围暂无样例')
       : result.partialRange ? '企微私聊样例覆盖 ' + coveredRange : '';
+    const groups = showWorkphone && result.hasFollowupData ? trendGroups : trendGroups.slice(0, 1);
+    const detailKeys = showWorkphone ? [...trendGroups.flatMap(([, keys]) => keys),
+      'ops-follow-messages', 'ops-follow-inquiry-messages'] : ['adds'];
     return '<section class="ops-analysis" data-report-operations><header class="ops-analysis-head">' +
       '<h3 class="ops-analysis-subtitle" data-spec-anchor="ops-daily-trend">企微沟通逐日趋势 <span class="rv-new">新增</span></h3>' +
       (range ? '<p class="ops-analysis-meta">' + escape(range) + '</p>' : '') + '</header>' +
-      '<div class="ops-daily-charts">' + trendGroups.map(([title, keys]) => dailyChart(title, keys, result.daily, escape)).join('') + '</div>' +
-      dailyDetails(result.daily, escape) + '</section>';
+      '<div class="ops-daily-charts">' + groups.map(([title, keys]) => dailyChart(title, keys, result.daily, escape)).join('') + '</div>' +
+      dailyDetails(result.daily, detailKeys, escape) + '</section>';
   }
 
-  window.ReportOperations = { columns, employeeColumns, id, isSampleOnly, format, query, cards, trends };
+  window.ReportOperations = { columns, employeeColumns, coreMetrics, monthlyMetrics, id, format, query, monthly, cards, trends };
 })();
 
 ;
@@ -7461,23 +7630,27 @@ window.OpsDiagrams = {"flow-current":"<svg id=\"flow-current\" width=\"699.32812
       trail: ["E3SP", "NEV 报表专区", "企微营销互动统计表"],
       source: "原有互动统计页面",
       specs: [
-        { id: "summary", title: "数据概览", rule: "概览按本次查询汇总。环比沿用相同筛选，与紧邻的等长上期比较。两期的数据范围和统计口径一致且有结果时才显示差值。比例变化按百分点显示。" },
+        { id: "summary", title: "数据概览", rule: "按本次查询展示企微基础统计和工作手机数据。环比与相同筛选的紧邻等长上期比较，两期范围及口径一致且有结果时显示。比例按本期百分比减上期百分比，差值用 % 显示，时长变化用 min（分钟），数量只显示差值。箭头表示方向，上升红色、下降绿色、持平灰色。" },
         { id: "scope", title: "总部、区域与专营店的数据范围", rule: "总部、大区及小区按授权范围查询组织和门店，专营店直接查看本店员工。原型的演示身份用于切换样例。" },
         { id: "rate", title: "已回复聊天占比（原报表）" },
         { id: "interaction-adds", title: "新增好友数" },
+        { id: "interaction-task-rate", title: "营销任务执行率" },
         { id: "interaction-circle-rate", title: "朋友圈执行率" },
         { id: "interaction-mass-rate", title: "群发执行率" },
         { id: "interaction-reply-time", title: "平均首次回复时长" },
         { id: "interaction-tabs", title: "专营店报表与员工明细", rule: "切换既有专营店报表和员工明细，沿用最近一次查询条件。各页签独立记忆字段选择。" },
-        { id: "interaction-list-date", title: "统计日期与筛选栏", rule: "筛选栏单行吸顶，窄窗可横向滚动，查询和重置始终可见。默认及重置均选近 7 日，含最新可统计日。点击快捷日期立即查询，手动改日期后点查询。概览、趋势和明细使用同一统计范围，起止日均计入。" },
-        { id: "interaction-org", title: "组织范围", rule: "大区约束小区和门店可选范围。切换上级组织时清理已选的下级范围，专营店编码和名称二选一。点击查询后，按同一授权范围更新概览、趋势和列表，导出沿用本次查询。" },
+        { id: "interaction-list-date", title: "统计日期与筛选栏", rule: "筛选栏单行吸顶，窄窗可横向滚动，查询和重置始终可见。默认及重置均选近 7 日，含最新可统计日。点击快捷日期立即查询，手动改日期后点查询。区间概览、趋势和明细使用所选日期，起止日均计入。当月数据概览按最新已扎账日期所在月的 1 日至该日统计。" },
+        { id: "interaction-org", title: "组织范围", rule: "大区约束小区和门店可选范围。切换上级组织时清理已选的下级范围，专营店编码和名称二选一。点击查询后，当月概览、区间概览、趋势和列表均使用同一授权组织，导出沿用本次查询。" },
         { id: "interaction-position", title: "第一岗位筛选", rule: "按员工第一岗位筛选整张报表，支持多选。点击查询后生效。" },
         { id: "interaction-table", title: "列表统计层级", rule: "专营店报表默认逐店展示。未选专营店时，选小区按小区汇总，仅选大区按大区汇总。专营店选「全部」时，逐店展示所选组织下的门店。专营店默认按大区、小区和门店编码的组织顺序展示。大区和专营店的合计按当前查询范围计算。员工明细按员工展示。" },
         { id: "interaction-export", title: "导出互动统计", rule: "按已生效的查询导出全量筛选记录。列顺序和字段选择与当前列表一致，操作按钮不进入 CSV。" },
-        { id: "interaction-employee", title: "按员工姓名查询", rule: "员工姓名关键字可与日期、组织和岗位组合查询，数据概览、趋势及明细使用相同员工范围。" },
+        { id: "interaction-employee", title: "按员工姓名查询", rule: "员工姓名关键字可与日期、组织和岗位组合查询。当月概览、区间概览、趋势及明细使用相同员工范围。" },
         { id: "interaction-business-status", title: "按营业状态查询", rule: "按专营店营业状态筛选整张报表。" },
         { id: "interaction-fields", title: "新增显示字段设置", rule: "默认全显。保留识别门店或员工所需的固定字段，其他列可选。列表和导出使用相同的字段及顺序。" },
-        { id: "ops-followup-overview", title: "数据概览内的企微沟通指标", rule: "员工跟进、客户咨询和同日客户回复共六项，与原有概览指标使用相同查询范围。计算时排除自动欢迎语、群发任务、系统提示及撤回消息。" },
+        { id: "ops-followup-overview", title: "工作手机数据", rule: "展示纳入工作手机会话存档的沟通数据。证实所选门店均未开通时隐藏依赖区块。开通状态未知或所选日期缺数时保留区块并提示，已出数的零行为显示 0。客户发送条数和咨询人数使用同一批有效客户消息。" },
+        { id: "interaction-workphone-wecom-opened", title: "使用企业微信数", rule: "单独展示当日在工作手机上打开过企微的员工人数，同一员工当日多次打开计 1 人。云客尚待确认是否提供所需事件或统计，待核实期间显示无结果。发消息用于统计沟通行为。" },
+        { id: "interaction-monthly", title: "当月数据概览与历史导出", rule: "沿用已查询的组织和人员范围，从最新已扎账日期所属月的 1 日统计至该日。依次显示当月新增好友月累跟进天数、当月新增好友、企微跟进天数，第三项为前两项相除。历史 CSV 按月份输出同名三项，当前月排在首行。" },
+        { id: "interaction-binding", title: "绑定率查看入口", rule: "点击绑定率打开居中弹窗，说明互动表扎账至昨日与漏斗报表约每两小时更新的差异。原漏斗报表路径和访问权限待联友确认。" },
         { id: "ops-daily-trend", title: "新增企微沟通逐日趋势", rule: "每张图的问号可查看计算公式。指向图表或用键盘选日期时，可查看当天各指标数值。" },
         { id: "ops-daily-details", title: "查看和导出逐日明细", rule: "展开后按日期查看本次查询的企微沟通指标，每页 10 天。点击「导出逐日明细」，可下载本次查询的全部逐日记录，含其他页。导出字段及顺序与逐日明细一致，缺值留空。" },
       ],
@@ -7620,7 +7793,7 @@ window.OpsDiagrams = {"flow-current":"<svg id=\"flow-current\" width=\"699.32812
               </td>
               <td>
                 <ul class="revision-links">
-                  <li><a href="#interaction">E3SP 后台原型</a> · 在原报表补六项沟通统计、环比、趋势和逐日导出，统一页首日期和组织筛选，优化门店及员工明细与列设置。销售助手沿用原版。</li>
+                  <li><a href="#interaction">E3SP 后台原型</a> · 当月数据概览和历史月度 CSV、企微基础与工作手机数据、客户咨询人数及发送条数、同日客户回复率日均和逐日导出。</li>
                   <li><a href="?state=interaction#metrics">指标口径</a> · 查看公式、数据来源及正式出数条件。</li>
                   <li><a href="?state=warehouse#systems">现有表复用</a> · <a href="?state=api#systems">云客接口清单</a> · 现有私聊存档满足要求时直接复用，否则评估「${window.YunkeApiDocs.link(211, escapeHtml)}」作为该范围的主源。通话与映射接口按需核对。</li>
                   <li><a href="?state=proposal#flow">报表查阅泳道</a> · <a href="?state=integration#flow">云客对接与拉取</a> · 查看报表权限与单源取数链路。</li>
@@ -7628,13 +7801,23 @@ window.OpsDiagrams = {"flow-current":"<svg id=\"flow-current\" width=\"699.32812
                   <li><a href="?state=graphic#systems">系统拓扑</a> · 查看 E3SP、企微工作台、数据组和云客之间的关系。</li>
                 </ul>
               </td>
-              <td><time datetime="2026-12-10">2026-12-10</time></td>
+              <td><time datetime="2026-12-11">2026-12-11</time></td>
             </tr></tbody>
           </table>
         </div>
       </section>
       <section class="revision-history" aria-labelledby="revision-history-title">
         <h2 id="revision-history-title">修订记录</h2>
+        <article>
+          <h3>2026-12-11 · 当月概览与历史导出</h3>
+          <p>统一月累三项的名称、顺序与计算口径。历史 CSV 按月份导出，当前月排首行并沿用当前组织和人员筛选。使用企业微信数单列卡片，取数待云客确认。绑定率说明改为居中弹窗，环比用 %、min 和方向色显示。指标口径从工作台评审导航进入。</p>
+          <p><a href="#interaction">企微营销互动统计表</a> · <a href="?state=interaction#metrics">指标口径</a></p>
+        </article>
+        <article>
+          <h3>2026-12-10 · 运营评审后的统计口径调整</h3>
+          <p>客户发送条数统计期间内的全部有效客户消息。客户咨询人数按客户整期去重。同日客户回复率按可计算日取日均。新增当月数据概览，区分企微基础统计和工作手机数据。工作手机当日打开企微的取数及绑定率漏斗入口待核实。</p>
+          <p><a href="#interaction">企微营销互动统计表</a> · <a href="?state=interaction#metrics">指标口径</a></p>
+        </article>
         <article>
           <h3>2026-12-10 · 运营指标与组织筛选调整</h3>
           <p>移除「员工有效跟进天数」和「员工同日回复率（客户先发）」及对应说明、趋势、字段选择与导出。移除左侧经销商组织树。筛选区改为单行吸顶，查询和重置固定在右侧。专营店选「全部」时显示所选组织下的门店。</p>
