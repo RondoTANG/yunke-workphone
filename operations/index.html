@@ -1204,6 +1204,18 @@ body.has-workbench .version-entry a {
   word-break: break-word;
 }
 
+.wb-spec-version {
+  display: inline-block;
+  flex: none;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #edf4ff;
+  color: #1d4ed8;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
 .wb-spec-card-meta {
   display: flex;
   flex-wrap: wrap;
@@ -1264,6 +1276,12 @@ body.has-workbench .version-entry a {
 .wb-spec-row strong {
   color: #1f2329;
   font-weight: 600;
+}
+
+.wb-spec-change {
+  padding-left: 8px;
+  border-left: 2px solid #bfd4fe;
+  color: #284a7c;
 }
 
 /* B端宽屏 + 可折叠右侧抽屉标注 */
@@ -2047,21 +2065,25 @@ body[data-reference="true"] .wb-surface-actions { visibility: hidden; }
   background: #fff;
 }
 .revision-table-scroll:focus-visible { outline: 2px solid #245bdb; outline-offset: 2px; }
-.revision-table { width: 100%; min-width: 840px; border-collapse: collapse; font-size: 13px; line-height: 1.6; }
+.revision-table { width: 100%; min-width: 780px; border-collapse: collapse; font-size: 13px; line-height: 1.6; }
 .revision-table :is(th, td) { padding: 12px 14px; text-align: left; vertical-align: top; }
 .revision-table :is(th, td) + :is(th, td) { border-left: 1px solid var(--border); }
-.revision-table thead th { border-bottom: 1px solid var(--border); background: #eef3f9; color: #263d58; font-weight: 650; }
-.revision-table thead th:nth-child(1) { width: 19%; }
-.revision-table thead th:nth-child(2) { width: 12%; }
-.revision-table thead th:nth-child(3) { width: 20%; }
-.revision-table th[scope="row"] { font-weight: 400; }
+.revision-table thead th { background: #243c56; color: #fff; font-weight: 650; }
+.revision-table thead th + th { border-left-color: #415973; }
+.revision-table thead th:nth-child(1) { width: 15%; }
+.revision-table thead th:nth-child(2) { width: 57%; }
+.revision-table thead th:nth-child(3) { width: 18%; }
+.revision-table th[scope="row"] { background: #f7f9fc; font-weight: 400; }
 .revision-table th[scope="row"] p { margin: 6px 0 0; }
+.revision-version { font-size: 17px; color: #173b64; }
 .revision-table time { white-space: nowrap; }
-.revision-table :is(.revision-systems, .revision-links) { margin: 0; padding-left: 16px; }
-.revision-table :is(.revision-systems, .revision-links) li + li { margin-top: 5px; }
+.revision-table :is(.revision-changes, .revision-links) { margin: 0; padding-left: 16px; }
+.revision-table li + li { margin-top: 6px; }
+.revision-changes strong, .revision-dependencies strong { color: #233952; }
 .revision-table a { font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
-.revision-history { margin-top: 22px; }
-.revision-history article h3 { margin: 0 0 8px; font-size: 15px; }
+.revision-dependencies { margin-top: 14px; padding: 10px 12px; background: #f2f6fb; border-radius: 4px; }
+.revision-dependencies h3 { margin: 0 0 5px; font-size: 13px; color: #233952; }
+.revision-dependencies ol { margin: 0; padding-left: 18px; }
 
 
 @media (max-width: 1250px) {
@@ -2603,9 +2625,9 @@ body[data-reference="true"] .wb-surface-actions { visibility: hidden; }
 .report-view .rv-tabs { display: flex; align-items: center; margin: 0 var(--rv-gutter); border-bottom: 1px solid var(--rv-line); }
 .report-view .rv-tab-list { display: flex; gap: 32px; }
 .report-view .rv-tabs > [data-spec-anchor] .wb-pin { margin-left: 12px; }
-.report-view .rv-tabs button { min-height: 46px; padding: 12px 0; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; }
-.report-view[data-report-route=interaction] .rv-tabs button { min-height: 34px; padding-block: 6px; }
-.report-view .rv-tabs button[aria-selected=true] { border-bottom-color: var(--rv-primary); color: var(--rv-primary); font-weight: 500; }
+.report-view .rv-tabs button[data-report-tab] { min-height: 46px; padding: 12px 0; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; }
+.report-view[data-report-route=interaction] .rv-tabs button[data-report-tab] { min-height: 34px; padding-block: 6px; }
+.report-view .rv-tabs button[data-report-tab][aria-selected=true] { border-bottom-color: var(--rv-primary); color: var(--rv-primary); font-weight: 500; }
 .report-view .rv-table-info { display: flex; justify-content: flex-end; gap: 12px; padding: 0 var(--rv-gutter) 12px; color: var(--rv-muted); font-size: 14px; }
 .report-view .rv-table-info [data-report-level] { margin-right: auto; font-size: 13px; }
 .report-view .rv-table-scroll { margin-inline: var(--rv-gutter); overflow-x: auto; }
@@ -3880,6 +3902,7 @@ body[data-reference="true"] .wb-surface-actions { visibility: hidden; }
     var activeVar = po.activeVariant || (variants[0] && variants[0].key) || '';
     var activeVarObj = variantMap[activeVar] || variants[0] || null;
     var hasVariants = variants.length > 0;
+    var versionedItem = items.find(function (s) { return s.version; });
     var activeCount = 0;
 
     var listHtml = items.length ? items.map(function (s, idx) {
@@ -3920,6 +3943,7 @@ body[data-reference="true"] .wb-surface-actions { visibility: hidden; }
 
       var rows = [];
       if (s.review) rows.push('<div class="wb-spec-row metric-review-warning" data-spec-field="出数核对">' + escapeHtml(s.review) + '</div>');
+      if (s.change) rows.push('<div class="wb-spec-row wb-spec-change" data-spec-field="本次变更">' + escapeHtml(s.change) + '</div>');
       if (s.rule) rows.push('<div class="wb-spec-row" data-spec-field="业务规则"><strong>业务规则：</strong>' + escapeHtml(s.rule) + '</div>');
       if (s.formula) rows.push('<div class="wb-spec-row" data-spec-field="计算/取值"><strong>计算/取值：</strong>' + escapeHtml(s.formula) + '</div>');
       if (s.interaction) rows.push('<div class="wb-spec-row" data-spec-field="交互反馈"><strong>交互反馈：</strong>' + escapeHtml(s.interaction) + '</div>');
@@ -3932,6 +3956,7 @@ body[data-reference="true"] .wb-surface-actions { visibility: hidden; }
         '  <div class="wb-spec-card-head">',
         '    <span class="wb-spec-num">' + escapeHtml(num) + '</span>',
         '    <span class="wb-spec-name">' + escapeHtml(s.title) + '</span>',
+        s.version ? '<span class="wb-spec-version">' + escapeHtml(s.version) + '</span>' : '',
         '    <button type="button" class="wb-spec-copy" data-copy-spec="' + escapeHtml(s.id) + '" title="复制此条规则的 AI 修改引用">' + WB_ICONS.copy + '</button>',
         '  </div>',
         metaHtml,
@@ -3947,6 +3972,8 @@ body[data-reference="true"] .wb-surface-actions { visibility: hidden; }
       '</div>'
     ].join('') : '';
 
+    var versionHint = versionedItem ? ' 带 <span class="wb-spec-version">' + escapeHtml(versionedItem.version) +
+      '</span> 的规则包含本次改动。' : '';
     var listCls = 'wb-spec-list' + (hasVariants && state.onlyCurrentVariant ? ' is-filtered-current' : '');
     var countText = formatSpecCountText(items.length, activeCount, hasVariants, state.onlyCurrentVariant);
 
@@ -3956,7 +3983,7 @@ body[data-reference="true"] .wb-surface-actions { visibility: hidden; }
       '    <h2 class="wb-spec-title">' + WB_ICONS.spec + '<span>' + escapeHtml(title || '交互与规则说明') + '</span></h2>',
       '    <span class="wb-spec-count" data-wb-spec-count data-total="' + items.length + '" data-active="' + activeCount + '" data-has-variants="' + (hasVariants ? '1' : '0') + '">' + countText + '</span>',
       '  </div>',
-      '  <div class="wb-spec-hint">点击规则定位页面标注，点复制图标可复制修改引用。</div>',
+      '  <div class="wb-spec-hint">点击规则定位页面标注，点复制图标可复制修改引用。' + versionHint + '</div>',
       subbarHtml,
       '  <div class="' + listCls + '">' + listHtml + '</div>',
       '</aside>'
@@ -5115,8 +5142,7 @@ body[data-reference="true"] .wb-surface-actions { visibility: hidden; }
     function datePair(q, titleText, note) {
       const range = '<div class="rv-date-row">' + dateField(q, 'from', titleText + '起始') +
         '<span aria-hidden="true">→</span>' + dateField(q, 'to', titleText + '截止') + '</div>';
-      const label = '<span id="rv-date-label"' + specAnchor(note) + '>' + titleText +
-        (interaction ? ' <small class="rv-new">优化</small>' : '') + '</span>';
+      const label = '<span id="rv-date-label"' + specAnchor(note) + '>' + titleText + '</span>';
       if (!interaction) return '<div class="rv-field rv-date">' + label + range + '</div>';
       return '<div class="rv-field rv-date rv-date-group" role="group" aria-labelledby="rv-date-label">' + label +
         '<div class="rv-date-controls">' + range + dateShortcuts(q) + '</div></div>';
@@ -7562,6 +7588,20 @@ window.OpsDiagrams = {"flow-current":"<svg id=\"flow-current\" width=\"699.32812
 ;
 (() => {
   const views = window.BaselineViews;
+  const reportVersion = "V1.1";
+  const interactionChanges = {
+    summary: "移除独立月览。企微基础统计和工作手机数据集中在数据概览，统一显示本次查询的统计日期。",
+    "interaction-tabs": "专营店报表和员工明细沿用同一次查询条件，各自保存显示字段。",
+    "interaction-list-date": "日期和其他筛选分两行，日期旁显示 T+1 到数日期。新增月初查上月、月内查本月已到数日期的默认规则。",
+    "interaction-org": "组织条件在同一筛选栏调整，查询后联动概览、趋势、列表和导出。",
+    "interaction-table": "保留原有大区、小区和专营店汇总。门店与员工明细补工作手机字段，使用同一查询区间。",
+    "interaction-export": "明细按当前查询和可见字段导出，移除独立月览的历史月度导出。",
+    "interaction-fields": "新增字段设置，以及企微跟进天数、使用企业微信数和开通工作手机台数的明细列。",
+    "ops-followup-overview": "新增工作手机数据，显示本次范围内有可用会话存档的沟通统计。无可用存档时按开通状态提示。",
+    "interaction-workphone-wecom-opened": "新增使用企业微信数，单独依赖工作手机的企微打开记录。",
+    "interaction-binding": "在数据概览增加绑定率入口，打开原销售转化漏斗报表。",
+    "ops-daily-trend": "新增四张逐日趋势，沿用当前统计日期，支持悬停及键盘查看每日值。",
+  };
   const routes = {
     interaction: {
       surface: "admin", title: "企微营销互动统计表",
@@ -7695,118 +7735,66 @@ window.OpsDiagrams = {"flow-current":"<svg id=\"flow-current\" width=\"699.32812
   function reportRules(specs) {
     return specs.map(spec => {
       const formula = window.AdminMetricGuide.formula(ruleMetrics[spec.id]);
-      return formula ? { ...spec, formula } : spec;
+      const change = interactionChanges[spec.id];
+      return {
+        ...spec,
+        ...(formula ? { formula } : {}),
+        ...(change ? { version: reportVersion, change } : {}),
+      };
     });
   }
 
   function renderRevision() {
+    const designLink = document.documentElement.hasAttribute("data-hosted-preview") ? "" :
+      '<li><a href="docs/V1.1-需求修订与设计说明.md" target="_blank" rel="noopener">V1.1 需求设计说明</a></li>';
     return `<section class="reference-view revision-view">
       <h1>版本与变更</h1>
       <section aria-labelledby="revision-scope-title">
-        <h2 id="revision-scope-title">本期需求</h2>
+        <h2 id="revision-scope-title">修订总表</h2>
         <div class="revision-table-scroll" role="region" aria-labelledby="revision-scope-title" tabindex="0">
           <table class="revision-table">
             <thead><tr>
-              <th scope="col">用户故事／需求</th>
-              <th scope="col">需求来源</th>
-              <th scope="col">涉及系统</th>
-              <th scope="col">修改内容及评审入口</th>
-              <th scope="col">更新时间</th>
+              <th scope="col">原型版本</th>
+              <th scope="col">修改内容</th>
+              <th scope="col">评审资料</th>
+              <th scope="col">修订日期</th>
             </tr></thead>
             <tbody><tr>
-              <th scope="row">
-                <strong>企微营销互动统计表迭代</strong>
-                <p>总部和区域按组织查看门店企微沟通表现，店长查看本店员工的跟进、客户咨询和同日回复，定位需要核查的沟通情况。</p>
-              </th>
-              <td>12 月 8 日运营评审、12 月 10 日和 14 日运营调整</td>
+              <th scope="row"><strong class="revision-version">${reportVersion}</strong><p>企微营销互动统计表</p></th>
               <td>
-                <ul class="revision-systems">
-                  <li><strong>E3SP 后台</strong> · 报表展示与 API 转发</li>
-                  <li><strong>企微工作台</strong> · 查询已发布数据</li>
-                  <li><strong>数据组数仓</strong> · 取数、加工与对账</li>
-                  <li><strong>云客开放平台</strong> · 备选私聊主源及按需接口</li>
+                <ul class="revision-changes">
+                  <li><strong>统一查询日期。</strong> 筛选栏吸顶并分两行，显示 T+1 到数日期。月内默认查当月已到数范围，每月 1 日默认查上月。概览、逐日趋势、明细和导出共用已提交的筛选，撤下独立当月概览和月度导出。</li>
+                  <li><strong>补充沟通概览。</strong> 区分企微基础统计与工作手机数据，补充企微跟进员工数、员工跟进好友数、客户咨询人数和同日客户回复率。同日客户回复率按可计算日期取日均。确认查无会话存档时提示「无会话存档，暂不统计」，「使用企业微信数」独立展示。绑定率直达原销售转化漏斗报表。</li>
+                  <li><strong>新增四张逐日趋势。</strong> 展示新增好友数、企微跟进员工数、客户咨询人数和同日客户回复率。悬停可查当日值，去掉重复的覆盖日期和独立逐日明细入口。</li>
+                  <li><strong>补充专营店和员工明细。</strong> 加入工作手机跟进、客户发送和回复相关指标，按所选区间的新增好友计算「企微跟进天数」。补充「使用企业微信数」「开通工作手机台数」。列表可自定义字段，导出按相同字段和筛选范围。</li>
+                  <li><strong>明确取数链路。</strong> 优先复用现有存档和归属表，现表不满足条件时评估增量会话接口。数据组按日加工和对账，报表按权限查询已发布结果。</li>
                 </ul>
+                <div class="revision-dependencies">
+                  <h3>待云客支持的三项依赖</h3>
+                  <ol>
+                    <li><strong>消息来源与历史回补。</strong> 确认能否逐条识别或过滤自动欢迎语及群发任务，并确认回补范围和最早日期。后续统计企微触达客户数时，还需识别员工执行运营下发任务产生的消息。</li>
+                    <li><strong>使用企业微信数。</strong> 提供员工当天在工作手机打开企业微信的记录或员工日标记。</li>
+                    <li><strong>开通工作手机台数。</strong> 确认设备开通判定、有效起止时间及门店归属。</li>
+                  </ol>
+                </div>
               </td>
               <td>
                 <ul class="revision-links">
-                  <li><a href="#interaction">E3SP 后台原型</a> · 统一日期筛选、企微基础与工作手机数据、绑定率入口、逐日趋势和专营店／员工报表。</li>
-                  <li><a href="?state=interaction#metrics">指标口径</a> · 查看公式、数据来源及正式出数条件。</li>
-                  <li><a href="?state=warehouse#systems">现有表复用</a> · <a href="?state=api#systems">云客接口清单</a> · 现有私聊存档满足要求时直接复用，否则评估「${window.YunkeApiDocs.link(211, escapeHtml)}」作为该范围的主源。通话与映射接口按需核对。</li>
-                  <li><a href="?state=proposal#flow">报表查阅泳道</a> · <a href="?state=integration#flow">云客对接与拉取</a> · 查看报表权限与单源取数链路。</li>
-                  <li><a href="?state=proposal#sequence">会话取数与报表日更时序</a> · <a href="?state=report-query#sequence">报表查询时序</a> · 查看数据发布及查询链路。</li>
-                  <li><a href="?state=graphic#systems">系统拓扑</a> · 查看 E3SP、企微工作台、数据组和云客之间的关系。</li>
+                  <li><a href="#interaction">E3SP 报表原型</a></li>
+                  ${designLink}
+                  <li><a href="?state=interaction#metrics">指标口径</a></li>
+                  <li><a href="?state=api#systems">云客接口清单</a></li>
+                  <li><a href="?state=warehouse#systems">现有表复用</a></li>
+                  <li><a href="?state=proposal#flow">报表查阅泳道</a></li>
+                  <li><a href="?state=integration#flow">云客对接与拉取</a></li>
+                  <li><a href="?state=report-query#sequence">报表查询时序</a></li>
+                  <li><a href="?state=graphic#systems">系统拓扑</a></li>
                 </ul>
               </td>
               <td><time datetime="2026-12-15">2026-12-15</time></td>
             </tr></tbody>
           </table>
         </div>
-      </section>
-      <section class="revision-history" aria-labelledby="revision-history-title">
-        <h2 id="revision-history-title">修订记录</h2>
-        <article>
-          <h3>2026-12-15 · 统一互动报表日期范围</h3>
-          <p>概览、趋势、专营店报表、员工明细及导出共用一套日期范围。默认在月初查询完整上月，月内查询本月已到数范围。企微跟进天数在明细按所选区间新增好友计算。明细补使用企业微信数和开通工作手机台数，等待云客确认数据。</p>
-          <p>筛选分两行并标注 T+1 更新日期，概览只显示统计日期，逐日趋势去掉重复的样例覆盖日期。已回复聊天占比沿用原报表字段名，企微跟进天数补算例。</p>
-          <p><strong>待云客支持的三项依赖</strong></p>
-          <ol>
-            <li><strong>企微私聊消息来源及历史回补。</strong> 确认能逐条识别或过滤自动欢迎语和群发任务，并确认可回补的历史范围和最早日期。后续统计企微触达客户数时，还需区分员工执行运营下发任务所产生的消息。</li>
-            <li><strong>使用企业微信数。</strong> 提供员工当天在工作手机上打开企业微信的记录，或按员工、日期返回是否打开。</li>
-            <li><strong>开通工作手机台数。</strong> 提供设备开通状态、有效起止时间及门店归属，或确认现有接口中用于判断开通的字段和规则。</li>
-          </ol>
-          <p><a href="#interaction">企微营销互动统计表</a> · <a href="?state=interaction#metrics">指标口径</a> · <a href="?state=api#systems">云客接口清单</a></p>
-        </article>
-        <article>
-          <h3>2026-12-14 · 运营评审展示调整</h3>
-          <p>顶部筛选栏按可用宽度自动换行，保留吸顶及查询、重置。</p>
-          <p>绑定率添加小字说明，直接打开原销售转化漏斗报表。员工跟进好友数卡片的单位改为人，客户咨询人数卡片移除客户发送条数。逐日趋势移除明细和导出入口。查询范围确认未开通存档时，工作手机数据提示「无会话存档，暂不统计」，「使用企业微信数」独立展示。</p>
-          <p><a href="#interaction">企微营销互动统计表</a> · <a href="?state=interaction#metrics">指标口径</a></p>
-        </article>
-        <article>
-          <h3>2026-12-11 · 当月概览与历史导出</h3>
-          <p>统一月累三项的名称、顺序与计算口径。历史 CSV 按月份导出，当前月排首行并沿用当前组织和人员筛选。使用企业微信数单列卡片，取数待云客确认。绑定率说明改为居中弹窗，环比用 %、min 和方向色显示。指标口径从工作台评审导航进入。</p>
-          <p><a href="#interaction">企微营销互动统计表</a> · <a href="?state=interaction#metrics">指标口径</a></p>
-        </article>
-        <article>
-          <h3>2026-12-10 · 运营评审后的统计口径调整</h3>
-          <p>客户发送条数统计期间内的全部有效客户消息。客户咨询人数按客户整期去重。同日客户回复率按可计算日取日均。新增当月数据概览，区分企微基础统计和工作手机数据。工作手机当日打开企微的取数及绑定率漏斗入口待核实。</p>
-          <p><a href="#interaction">企微营销互动统计表</a> · <a href="?state=interaction#metrics">指标口径</a></p>
-        </article>
-        <article>
-          <h3>2026-12-10 · 运营指标与组织筛选调整</h3>
-          <p>移除「员工有效跟进天数」和「员工同日回复率（客户先发）」及对应说明、趋势、字段选择与导出。移除左侧经销商组织树。筛选区改为单行吸顶，查询和重置固定在右侧。专营店选「全部」时显示所选组织下的门店。</p>
-          <p><a href="#interaction">企微营销互动统计表</a> · <a href="?state=interaction#metrics">指标口径</a></p>
-        </article>
-        <article>
-          <h3>2026-12-09 · 精简云客接口清单与指标口径说明</h3>
-          <p>私聊选定一个明细主源，数据组按日加工与对账。概览与数据列表共用同名指标口径。组织汇总展示跟进和存档人数，员工明细展示跟进天数和开通状态。明细按员工跟进、客户咨询和存档状态排序，每组先看数量再看比率。触达客户数待消息来源核验后再展示。</p>
-          <p><a href="?state=api#systems">云客接口清单</a> · <a href="?state=interaction#metrics">指标口径</a> · <a href="?state=integration#flow">云客对接与拉取</a></p>
-        </article>
-        <article>
-          <h3>2026-12-09 · 消息过滤与取数方案调整（已由本版精简覆盖）</h3>
-          <p>曾尝试拆出对客收发日汇总分支，现已统一收敛为单一明细源方案。</p>
-          <p><a href="?state=integration#flow">云客对接与拉取</a> · <a href="?state=api#systems">云客接口清单</a></p>
-        </article>
-        <article>
-          <h3>2026-12-09 · 报表流程说明修正</h3>
-          <p>泳道及查阅时序按总部／区域和店长的实际权限展示查询、下钻及导出路径。</p>
-          <p><a href="?state=proposal#flow">报表查阅泳道</a> · <a href="?state=diagnosis#sequence">运营与门店查看报表时序</a></p>
-        </article>
-        <article>
-          <h3>2026-12-09 · 报表说明与环比优化</h3>
-          <p>专营店与员工列表精简重复提示，「查看逐日明细」补上规则标注。概览按每项指标的两期数据判断是否展示环比。同日客户回复率卡片仅显示比率及可比时的环比，计算口径可点问号查看。</p>
-          <p><a href="#interaction">企微营销互动统计表</a> · <a href="?state=interaction#metrics">指标口径</a></p>
-        </article>
-        <article>
-          <h3>2026-12-09 · 统计日期与趋势优化</h3>
-          <p>默认查询近 7 日，快捷日期并入统计日期。趋势图支持悬停查看当日指标，逐日明细可导出本次查询的全部日期记录。</p>
-          <p><a href="#interaction">企微营销互动统计表</a></p>
-        </article>
-        <article>
-          <h3>2026-12-08 · 互动报表运营评审版</h3>
-          <p>数据概览统一展示指标和逐日趋势。点击快捷日期同步更新概览和明细，导出沿用本次查询。列表与导出共用字段选择。原型页的指标问号说明计算方式，技术细节详见指标口径。</p>
-          <p><a href="#interaction">企微营销互动统计表</a> · <a href="?state=interaction#metrics">指标口径</a></p>
-        </article>
       </section>
     </section>`;
   }
